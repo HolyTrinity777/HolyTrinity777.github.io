@@ -33,9 +33,17 @@
      777 the seed root and the star count: the same sky all day,
         for every visitor.
    Real heaven is obeyed, not imitated: sun altitude over Imphal
-   sets the gold, moon illumination sets the moon, the sun's season
-   sets the gate. The numbers govern form; they claim nothing
-   about any visitor. Genesis 1:14 stands over all of it.
+   sets the gold, moon illumination and place set the moon, the
+   sun's season sets the gate. The numbers govern form; they claim
+   nothing about any visitor. Genesis 1:14 stands over all of it.
+   Honesty of scope: every *symbolic* parameter is governed above.
+   Practical rendering values — hairlines, alphas, gradient stops,
+   breakpoints (multiples of the unit) — serve legibility and are
+   not claimed as symbolism. Counts fixed by truth are not bent:
+   four pillars (earth/totality under heaven's 3-5-7), ten dated
+   stations (3+7, the complete count), proof an unnumbered
+   threshold court before sections 01-04. 777 is the builder's
+   signature in the seed, no code claimed.
    ================================================================ */
 :root{
   color-scheme:dark;
@@ -73,10 +81,10 @@
   /* Lamp-light, set by script from the real sun altitude over
      Imphal in seven steps (3+level)/(3+7). Gold is lamp-light only.
      --light-x is the gate the season's light enters by, as a
-     fraction of the width; before script runs it rests at 5/7 —
-     the deliberate asymmetry, never mirror-perfect. */
+     fraction of the width, gate/(5+1); before script runs it
+     rests at the far gate, 5/6 — never mirror-perfect. */
   --lamp:.55;
-  --light-x:calc(500%/7);
+  --light-x:calc(500%/6); /* gate 5 of five: 5/(5+1), the far gate */
 }
 html.rest-day{--tempo:1.4} /* 7/5 — seventh-day rest */
 *{box-sizing:border-box}
@@ -121,21 +129,49 @@ h1,h2,h3{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:calc(
   border-color:rgba(211,168,60,.30);opacity:calc(3/7 + var(--lamp)*3/7);
   transform:scale(calc(5/7));
 }
+/* Third ring, truly three: outer 1, middle 5/7, inner 3/7 —
+   centred on the gate of light, as the other two. */
+.hero .ring-inner{position:absolute;width:calc(var(--u)*100);height:calc(var(--u)*100);
+  left:calc(var(--light-x) - var(--u)*50);bottom:calc(var(--u)*-50);
+  border:1px solid rgba(185,200,232,.35);border-radius:50%;pointer-events:none;
+  transform:scale(calc(3/7));opacity:calc(3/7 + var(--lamp)*3/7)}
+/* Cloud veil at the threshold: scripture's cloud is presence
+   veiled, never a surface to decode (Exodus 13:21 pillar;
+   40:34 glory filling the house). Two soft banks part once in
+   phase one and rest thin at the sides. No shapes, no meanings,
+   no weather claimed — a veil, felt. */
+.cloud-veil{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cloud-veil i{position:absolute;top:-14%;width:72%;height:78%;display:block;
+  filter:blur(calc(var(--u)*3));opacity:.5}
+.cloud-veil .cv-l{left:-18%;
+  background:radial-gradient(58% 52% at 42% 38%,rgba(185,200,232,.20),rgba(185,200,232,0) 70%),
+    radial-gradient(46% 40% at 64% 62%,rgba(236,233,225,.10),rgba(236,233,225,0) 72%);
+  animation:veil-part-l calc(var(--phase)*3*var(--tempo)) ease-out both}
+.cloud-veil .cv-r{right:-18%;
+  background:radial-gradient(58% 52% at 58% 34%,rgba(185,200,232,.18),rgba(185,200,232,0) 70%),
+    radial-gradient(46% 42% at 36% 64%,rgba(211,168,60,.08),rgba(211,168,60,0) 72%);
+  animation:veil-part-r calc(var(--phase)*3*var(--tempo)) ease-out both}
+@keyframes veil-part-l{from{transform:translateX(24%);opacity:.62}to{transform:translateX(0);opacity:.5}}
+@keyframes veil-part-r{from{transform:translateX(-24%);opacity:.62}to{transform:translateX(0);opacity:.5}}
 .gate{position:absolute;inset:calc(var(--u)*2);pointer-events:none;
   animation:sky-resolve calc(var(--phase)*var(--tempo)) ease-out both}
 .gate i{position:absolute;display:block;background:var(--line)}
-.gate .gt-l{top:0;left:0;height:1px;width:calc(50% - var(--s5))}
-.gate .gt-r{top:0;right:0;height:1px;width:calc(50% - var(--s5))}
+.gate .gt-l{top:0;left:0;height:1px;width:calc(var(--light-x) - var(--s5))}
+.gate .gt-r{top:0;left:calc(var(--light-x) + var(--s5));height:1px;
+  width:calc(100% - var(--light-x) - var(--s5))}
 .gate .g-l{top:0;left:0;width:1px;height:100%}
 .gate .g-r{top:0;right:0;width:1px;height:100%}
 /* Phase two: the crown point ignites, one phase after the line. */
-.gate .bindu{top:calc(var(--u)/-2);left:50%;width:var(--u);height:var(--u);
+/* The crown point stands over the gate the light enters by —
+   axis follows season, stated, not an oversight. */
+.gate .crown-point{top:calc(var(--u)/-2);left:calc(var(--light-x) - var(--u)*2);
+  width:var(--u);height:var(--u);
   margin-left:calc(var(--u)/-2);border-radius:50%;
   background:var(--gold);opacity:var(--lamp);
   box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.55);
-  animation:bindu-ignite calc(var(--phase)*var(--tempo)) ease-out
+  animation:crown-ignite calc(var(--phase)*var(--tempo)) ease-out
     calc(var(--phase)*var(--tempo)) both}
-@keyframes bindu-ignite{0%{opacity:0;box-shadow:0 0 0 0 rgba(211,168,60,0)}
+@keyframes crown-ignite{0%{opacity:0;box-shadow:0 0 0 0 rgba(211,168,60,0)}
   100%{opacity:var(--lamp);box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.55)}}
 /* Phase one: the threshold line draws, first of the three. */
 .threshold{position:absolute;left:calc(var(--u)*2);right:calc(var(--u)*2);
@@ -211,7 +247,7 @@ h1{font-size:clamp(var(--t-6),7.4vw,var(--t-11));letter-spacing:.01em;max-width:
 .proof .lbl{color:var(--muted);font-size:var(--t-small);margin:calc(var(--u)*2) auto 0;
   line-height:calc(10/7);max-width:28ch}
 .proof a:hover .num{color:var(--gold)}
-@media(max-width:760px){
+@media(max-width:749px){
   .proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .proof>a{padding:var(--s7) calc(var(--u)*2) var(--s5)}
   .proof>a::before{top:var(--s3)}
@@ -235,7 +271,7 @@ main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;z-in
     rgba(42,54,77,.4) 82%,rgba(211,168,60,.38));
   pointer-events:none}
 main>*{position:relative}
-@media(max-width:720px){main::before{left:calc(var(--u)*6)}} /* axis joins the left-of-centre road */
+@media(max-width:714px){main::before{left:calc(var(--u)*6)}} /* axis joins the left-of-centre road */
 
 section{padding:var(--s10) 0 var(--s7);z-index:0}
 section>*{position:relative;z-index:2}
@@ -293,7 +329,7 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 .organ .stat{margin-top:calc(var(--u)*3);padding-top:calc(var(--u)*2);
   border-top:1px solid var(--line);text-align:center;
   font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);color:var(--ink)}
-@media(max-width:640px){
+@media(max-width:644px){
   .organ{width:calc(100% - var(--s3));padding:var(--s5) var(--s3) var(--s5)}
   .organ:nth-child(odd){margin-left:0;margin-right:auto}
   .organ:nth-child(even){margin-left:auto;margin-right:0}
@@ -321,17 +357,26 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 /* descent III: the dated work as a path. One gold thread travels
    down the central axis and draws itself with the scroll; entries
    are stations alternating by the law's rhythm on either side,
-   faint decan stars drifting diagonally behind. On a phone the
+   behind them a decan ground: 36 columns (36x10=360, the old
+   star-clock division) drifting diagonally one cell in 49
+   seconds (7x7), structure only — no rulers, no meanings.
+   Reduced motion holds it still. On a phone the
    thread stands left of centre and the stations line its road. */
 .timeline{position:relative;z-index:2;margin-top:var(--s5);padding:var(--s3) 0;
   --thread:100%;
   background-image:
-    radial-gradient(circle,rgba(211,168,60,.32) 1px,transparent 1.6px),
-    radial-gradient(circle,rgba(236,233,225,.20) 1px,transparent 1.6px),
-    radial-gradient(circle,rgba(185,200,232,.16) 1px,transparent 1.6px);
-  background-size:calc(var(--u)*15) calc(var(--u)*15),
-    calc(var(--u)*10) calc(var(--u)*10),calc(var(--u)*21) calc(var(--u)*21);
-  background-position:0 0,calc(var(--u)*5) calc(var(--u)*7),calc(var(--u)*3) calc(var(--u)*11)}
+    radial-gradient(circle,rgba(211,168,60,.30) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(236,233,225,.18) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(185,200,232,.14) 1px,transparent 1.6px);
+  /* 36 columns across: each cell is one thirty-sixth of the road */
+  background-size:calc(100%/36) calc(var(--u)*10),
+    calc(100%/36) calc(var(--u)*15),calc(100%/36) calc(var(--u)*21);
+  background-position:0 0,calc(100%/72) calc(var(--u)*7),calc(100%/54) calc(var(--u)*11);
+  animation:decan-drift calc(var(--phase)*70*var(--tempo)) linear infinite}
+@keyframes decan-drift{
+  from{background-position:0 0,calc(100%/72) calc(var(--u)*7),calc(100%/54) calc(var(--u)*11)}
+  to{background-position:calc(100%/36) calc(var(--u)*10),
+     calc(100%/24) calc(var(--u)*22),calc(500%/108) calc(var(--u)*32)}}
 .timeline::before{ /* the road itself */
   content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;
   background:rgba(42,54,77,.8)}
@@ -369,7 +414,7 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 }
 .go a:hover{border-color:var(--gold);color:var(--gold)}
 .entry .tags{display:flex;flex-wrap:wrap;gap:var(--u);margin-top:calc(var(--u)*3)}
-@media(max-width:720px){
+@media(max-width:714px){
   .timeline::before,.timeline::after{left:var(--s3)}
   .entry{width:auto;margin-left:var(--s7)!important;margin-right:0!important;
     padding:var(--s5) var(--s3)}
@@ -398,7 +443,7 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
   margin:calc(var(--u)/-2) 0 0 calc(var(--u)/-2);border-radius:50%;
   background:var(--gold);opacity:var(--lamp);
   box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.45)}
-@media(max-width:760px){
+@media(max-width:749px){
   .cols{grid-template-columns:1fr;gap:var(--s7)}
   .cols::before{left:var(--s3)}
   .cols::after{left:var(--s3)}
@@ -411,6 +456,24 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 .card ul{margin:0;padding-left:var(--s3);color:var(--muted);font-size:calc(var(--u)*2.25)}
 .card li{margin:calc(var(--u)*2) 0}
 .card li b{color:var(--ink)}
+
+/* A breath of the cloud over the veil — the same veil that
+   parted at the threshold, resting here where what is unwritten
+   is held. Felt, not labelled on the surface. */
+.cloud-breath{position:absolute;top:calc(var(--u)*-7);left:0;width:100%;height:calc(var(--u)*35);pointer-events:none;filter:blur(calc(var(--u)*3));opacity:.55;
+  background:radial-gradient(50% 60% at 38% 30%,rgba(185,200,232,.14),rgba(185,200,232,0) 70%),
+    radial-gradient(44% 54% at 64% 36%,rgba(236,233,225,.08),rgba(236,233,225,0) 72%)}
+/* Provenance inscription: the rule stated once, quietly, where
+   the veil already asks how to read. Two columns, no cards. */
+.provenance{position:relative;z-index:2;margin-top:var(--s10);padding-top:var(--s5);
+  border-top:1px solid var(--line);display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--u) var(--s10)}
+.provenance p{margin:0 0 calc(var(--u)*3);color:var(--muted);
+  font-size:calc(var(--u)*2.25);line-height:calc(11/7)}
+.provenance b{color:var(--ink);font-weight:600}
+.provenance .ratio{font-family:"IBM Plex Mono",monospace;color:var(--gold);
+  font-size:calc(var(--u)*2);letter-spacing:.08em}
+@media(max-width:749px){.provenance{grid-template-columns:1fr;gap:0}}
 
 /* descent V: contact as the closing gate. The gated frame echoes
    the hero threshold — side lines, a crown point, a gold threshold
@@ -446,7 +509,7 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 .contact.law-open .cg-point{opacity:var(--lamp);
   transition:opacity calc(var(--phase)*var(--tempo)) ease-out
     calc(var(--phase)*var(--tempo))}
-@media(max-width:640px){.contact{padding:calc(var(--u)*10) var(--s5) calc(var(--u)*10)}}
+@media(max-width:644px){.contact{padding:calc(var(--u)*10) var(--s5) calc(var(--u)*10)}}
 footer{position:relative;border-top:1px solid rgba(211,168,60,.35);
   background:linear-gradient(180deg,#101827,#0b111e);
   padding:calc(var(--u)*5) 0 calc(var(--u)*7);color:var(--muted);font-size:var(--t-small)}
@@ -459,9 +522,11 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
 
 <header class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="ring-inner" aria-hidden="true"></div>
+  <div class="cloud-veil" aria-hidden="true"><i class="cv-l"></i><i class="cv-r"></i></div>
   <div class="horizon" aria-hidden="true"></div>
   <div class="gate" aria-hidden="true">
-    <i class="gt-l"></i><i class="gt-r"></i><i class="g-l"></i><i class="g-r"></i><i class="bindu"></i>
+    <i class="gt-l"></i><i class="gt-r"></i><i class="g-l"></i><i class="g-r"></i><i class="crown-point"></i>
   </div>
   <div class="threshold" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
   <div class="wrap hero-inner">
@@ -687,6 +752,17 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
         <p>The private core is not disclosed — not here, not in the repositories, not in an enquiry. What an investor or collaborator can inspect is the public evidence; what stays private, stays private.</p>
       </div>
     </div>
+    <div class="cloud-breath" aria-hidden="true"></div>
+    <div class="provenance" aria-label="The order of this page">
+      <div>
+        <p><b>The order of this page.</b> Numbers govern form; facts are computed; nothing is predicted and nothing is copied. <b>777</b> is the builder&rsquo;s signature in the seed — no code claimed. The light enters by <b>five gates</b>, by this page&rsquo;s law of five; Enoch counted six, and the difference is stated, not hidden. The bands follow the sun&rsquo;s declination, so the light dwells longer at the turnings, as the sun does.</p>
+        <p>The day is counted <b>Sunday first, Saturday seventh</b>, and turns at computed Imphal sunset, evening to evening (Genesis 1:5; Leviticus 23:32) — the seventh day rests. The threshold&rsquo;s three ticks stand <i>emet</i>, first&ndash;middle&ndash;last; the Father is addressed as <i>Abba</i> (Mark 14:36). The cloud at the threshold is a veil, not an omen: pillar and glory (Exodus 13:21; 40:34), and at the seventh looking, &ldquo;a cloud like a man&rsquo;s hand&rdquo; (1 Kings 18:44).</p>
+      </div>
+      <div>
+        <p><span class="ratio">2:1 &middot; 3:2 &middot; 4:3</span> — ratios Pythagoras heard, Kepler sought, and seeking found <i>T&sup2; &prop; a&sup3;</i>. History, not claim. Calendar structure likewise: decans <b>36&times;10</b>, nakshatra <b>27</b>, precession near a degree in 72 years — calendars are conventions on a moving sky, shown as structure, never as guidance.</p>
+        <p>&ldquo;I have engraved you on the palms of my hands&rdquo; (Isaiah 49:16) — the builder&rsquo;s hand stays unlined; no lines are read here. What stands instead is discernment under testing: <b>prove all things; hold fast what is good</b> (1 Thessalonians 5:21). Four pillars stand as earth under heaven&rsquo;s order; ten dated stations are 3+7, the complete count — content numbers are never bent to the law.</p>
+      </div>
+    </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
@@ -720,11 +796,12 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
 (function(){
   /* ================================================================
      THE NUMBER LAW — the algorithm obeys it, it is not decoration.
-     Every visual parameter below is derived from this one object,
-     or from a real computed fact about the heaven over Imphal.
-     There are no ungoverned values and no ungoverned randomness:
-     the only randomness is the seeded generator, and its seed
-     root is 777.
+     Every symbolic parameter below is derived from this one
+     object, or from a real computed fact about the heaven over
+     Imphal. Practical rendering values serve legibility and are
+     not claimed as symbolism. The only randomness is the seeded
+     generator, and its seed root is 777 — the builder's
+     signature, no code claimed.
        3   — three threshold phases (in the stylesheet, sequenced
              by --phase); sections open–hold–close in three beats.
        5   — five gates: the sun's season (its declination) chooses
@@ -741,14 +818,14 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
   var LAW = { three: 3, five: 5, seven: 7, seed777: 777 };
 
   try {
-    /* Reference place is Imphal, stated on the page. */
-    var LAT = 24.80756, LON = 93.92864, TZ = 5.5;
+    /* Reference place is Imphal, stated on the page, at its
+       standard reference coordinates. */
+    var LAT = 24.8074, LON = 93.9384, TZ = 5.5;
     var now = new Date();
     var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata',
       year:'numeric', month:'2-digit', day:'2-digit',
       hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(now);
     var P = {}; parts.forEach(function(p){ P[p.type] = parseInt(p.value, 10); });
-    var dateKey = P.year + '-' + ('0'+P.month).slice(-2) + '-' + ('0'+P.day).slice(-2);
     var istMinutes = P.hour * 60 + P.minute;
     var dayOfYear = Math.floor((Date.UTC(P.year, P.month-1, P.day) -
       Date.UTC(P.year, 0, 0)) / 86400000);
@@ -779,7 +856,8 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
        now, by the NOAA fractional-year equations. Declination is
        the season; altitude is the light. Both are computed facts,
        obeyed — never imitated, never read for meaning. */
-    var gamma = 2*Math.PI/365 * (dayOfYear - 1 + (P.hour - 12)/24);
+    var daysInYear = ((P.year % 4 === 0 && P.year % 100 !== 0) || P.year % 400 === 0) ? 366 : 365;
+    var gamma = 2*Math.PI/daysInYear * (dayOfYear - 1 + (P.hour - 12)/24);
     var decl = 0.006918 - 0.399912*Math.cos(gamma) + 0.070257*Math.sin(gamma)
       - 0.006758*Math.cos(2*gamma) + 0.000907*Math.sin(2*gamma)
       - 0.002697*Math.cos(3*gamma) + 0.00148*Math.sin(3*gamma); /* radians */
@@ -793,10 +871,18 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
       Math.cos(latRad)*Math.cos(decl)*Math.cos(hourAngle)) * 180/Math.PI;
     var declDeg = decl * 180/Math.PI;
 
-    /* Weekday of seven: Monday is the first lamp, Sunday the
-       seventh — and the seventh day rests. */
-    var dow = new Date(Date.UTC(P.year, P.month-1, P.day)).getUTCDay();
-    var dayOfSeven = dow === 0 ? LAW.seven : dow;
+    /* The day turns at evening (Genesis 1:5; Leviticus 23:32):
+       after computed Imphal sunset the next day has already
+       begun, so lamps, rest and the star seed follow the
+       evening-to-evening count, stated in the fact line.
+       Weekday of seven: Sunday is the first lamp, Saturday the
+       seventh — and the seventh day rests (Exodus 20:10). */
+    var afterSunset = istMinutes >= sunset;
+    var eff = new Date(Date.UTC(P.year, P.month-1, P.day + (afterSunset ? 1 : 0)));
+    var dateKey = eff.getUTCFullYear() + '-' +
+      ('0'+(eff.getUTCMonth()+1)).slice(-2) + '-' + ('0'+eff.getUTCDate()).slice(-2);
+    var dow = eff.getUTCDay(); /* 0 Sunday ... 6 Saturday */
+    var dayOfSeven = dow + 1;  /* Sunday 1 ... Saturday 7 */
     var restDay = dayOfSeven === LAW.seven;
     if (restDay) document.documentElement.className += ' rest-day';
     var lampEls = document.querySelectorAll('#lamps i');
@@ -817,9 +903,13 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
 
     /* Five gates: the sun's declination travels between its two
        turnings, about 23.44 degrees north and south. That road is
-       divided into five gates; the season's gate is where the
-       light enters, at gate/(5+1) of the width — off-centre by
-       law, five-sevenths at the far gate, never mirror-perfect. */
+       divided into five gates — five by this page's law of five;
+       Enoch counted six, stated in the provenance inscription.
+       Declination bands dwell at the turnings (about 103/52/48/
+       53/109 days a year), as the sun itself dwells there; that
+       occupancy is stated, not smoothed away. The season's gate
+       is where the light enters, at gate/(5+1) of the width —
+       5/6 at the far gate, never mirror-perfect. */
     var TILT = 23.44;
     var gate = Math.floor((declDeg + TILT) / (2*TILT/LAW.five)) + 1;
     if (gate < 1) gate = 1;
@@ -839,10 +929,34 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
     var illumFrac = (1 - Math.cos(2*Math.PI*age/SYN)) / 2;
     var illum = Math.round(illumFrac * 100);
     var waxing = age < SYN/2;
-    var phase = age < 1.85 ? 'new' : age < 5.54 ? 'waxing crescent' :
-      age < 9.23 ? 'first quarter' : age < 12.92 ? 'waxing gibbous' :
-      age < 16.61 ? 'full' : age < 20.30 ? 'waning gibbous' :
-      age < 23.99 ? 'last quarter' : age < 27.68 ? 'waning crescent' : 'new';
+    var S16 = SYN / 16; /* phase names in sixteenths of the month */
+    var phase = age < S16 ? 'new' : age < 3*S16 ? 'waxing crescent' :
+      age < 5*S16 ? 'first quarter' : age < 7*S16 ? 'waxing gibbous' :
+      age < 9*S16 ? 'full' : age < 11*S16 ? 'waning gibbous' :
+      age < 13*S16 ? 'last quarter' : age < 15*S16 ? 'waning crescent' : 'new';
+
+    /* The moon's real place, low-precision (about a degree):
+       ecliptic longitude/latitude from mean elements, turned to
+       altitude and azimuth over Imphal. The drawn moon stands
+       only where the moon stands, and only when it is up. */
+    var dJ = now.getTime()/86400000 - 10957.5; /* days since J2000.0 */
+    var mL = (218.316 + 13.176396*dJ) % 360;
+    var mM = (134.963 + 13.064993*dJ) * Math.PI/180;
+    var mF = (93.272 + 13.22935*dJ) * Math.PI/180;
+    var mLon = (mL + 6.289*Math.sin(mM)) * Math.PI/180;
+    var mLat = 5.128*Math.sin(mF) * Math.PI/180;
+    var eps = 23.439 * Math.PI/180;
+    var mRA = Math.atan2(Math.sin(mLon)*Math.cos(eps) -
+      Math.tan(mLat)*Math.sin(eps), Math.cos(mLon));
+    var mDec = Math.asin(Math.sin(mLat)*Math.cos(eps) +
+      Math.cos(mLat)*Math.sin(eps)*Math.sin(mLon));
+    var gmst = (280.46061837 + 360.98564736629*dJ) % 360;
+    var mHA = ((gmst + LON) * Math.PI/180) - mRA;
+    var moonAlt = Math.asin(Math.sin(latRad)*Math.sin(mDec) +
+      Math.cos(latRad)*Math.cos(mDec)*Math.cos(mHA)) * 180/Math.PI;
+    var moonAz = Math.atan2(Math.sin(mHA),
+      Math.cos(mHA)*Math.sin(latRad) - Math.tan(mDec)*Math.cos(latRad)) * 180/Math.PI + 180;
+    var moonUp = moonAlt > 0;
 
     function fmt(mins){
       var h = Math.floor(mins / 60), m = Math.round(mins % 60);
@@ -853,16 +967,22 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
     }
     var sunState = (istMinutes >= sunrise && istMinutes <= sunset)
       ? 'Sun up over Imphal' : 'Sun below the horizon in Imphal';
-    var dayName = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata',
-      weekday:'short', day:'numeric', month:'short'}).format(now);
+    var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dayName = dayNames[eff.getUTCDay()] + ' ' + eff.getUTCDate() + ' ' +
+      monthNames[eff.getUTCMonth()];
     document.getElementById('sky-fact').innerHTML =
       '<b>Imphal sky, ' + dayName + '</b> — Sunrise ' + fmt(sunrise) + ' IST · Sunset ' +
-      fmt(sunset) + ' IST · Moon ' + illum + '% ' + phase + ' · ' + sunState +
-      '. Day ' + dayOfSeven + ' of seven · light by gate ' + gate + ' of five' +
+      fmt(sunset) + ' IST · Moon ' + illum + '% ' + phase +
+      (moonUp ? ', up over Imphal' : ', below the horizon') + ' · ' + sunState +
+      '. Day ' + dayOfSeven + ' of seven (Sunday first; the day turns at sunset' +
+      (afterSunset ? ' — the next day has begun' : '') + ') · light by gate ' +
+      gate + ' of five' +
       (restDay ? ' · the seventh day rests — dimmer, stiller' : '') +
       '. The lights <span class="signs">“for signs and for seasons”</span> ' +
       '(Genesis 1:14) — created signs, under the Heavenly Father who made them. ' +
-      LAW.seed777 + ' stars drawn from today’s date — the same sky for every visitor today.';
+      LAW.seed777 + ' stars, the builder’s signature in the seed — the same sky ' +
+      'for every visitor this Imphal day.';
 
     /* The sky itself. Seed root 777 combined with the Imphal date
        by FNV-1a, then a Mulberry32 generator: deterministic, the
@@ -870,8 +990,10 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
        brightness classes by a magnitude-like power law — the
        exponent is seven-thirds, so the bright are few and the
        faint are many, as in any true sky. One star in seven is
-       gold. Stars yield to daylight by the lamp, and on the
-       seventh day the whole sky dims by five-sevenths. */
+       gold. Stars are twilight-true: full below civil twilight
+       (sun 6 degrees under), fading to near-nothing by sunrise,
+       so no stars stand at noon. On the seventh day the whole
+       sky dims by five-sevenths: rest. */
     var canvas = document.getElementById('sky');
     function drawSky(){
       var hero = canvas.parentElement;
@@ -885,14 +1007,15 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
         hash ^= dateKey.charCodeAt(i);
         hash = Math.imul(hash, 0x01000193) >>> 0;
       }
-      var a = (hash ^ Math.imul(LAW.seed777, 0x9E3779B1)) >>> 0;
+      var a = (hash ^ Math.imul(LAW.seed777, 0x01000193)) >>> 0; /* FNV prime, no borrowed constant */
       function rand(){
         a |= 0; a = a + 0x6D2B79F5 | 0;
         var t = Math.imul(a ^ a >>> 15, 1 | a);
         t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
         return ((t ^ t >>> 14) >>> 0) / 4294967296;
       }
-      var starLight = 1 - lamp * LAW.five / LAW.seven;
+      var starLight = Math.max(0, Math.min(1, -altitude / 6));
+      starLight = 1/70 + starLight * (1 - 1/70); /* near-nothing by day */
       if (restDay) starLight = starLight * LAW.five / LAW.seven;
       for (var s = 0; s < LAW.seed777; s++) {
         var x = rand() * w, y = rand() * h;
@@ -925,23 +1048,39 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
         ctx.stroke();
       }
 
-      /* The moon, drawn by its real illumination: a disc of
-         radius two units in the gate's far corner, its shadow
-         keeping the side the phase commands — waxing, the shadow
-         holds the left; waning, the right. At new moon only the
-         faint ring stands, as it should. */
+      /* The moon where the moon is: drawn only when above the
+         Imphal horizon, placed by azimuth (east left, west
+         right, facing south) and altitude, its terminator the
+         true ellipse of the phase — waxing, light keeps the
+         right; waning, the left. Below the horizon, no moon is
+         drawn; the fact line says so plainly. */
       var mr = LAW.seven * 2;
-      var mx = w - LAW.seven * 6, my = LAW.seven * 6;
-      if (mx > mr * 3) {
+      if (moonUp) {
+        var mxFrac = (moonAz - 90) / 180;
+        if (mxFrac < 1/14) mxFrac = 1/14;
+        if (mxFrac > 13/14) mxFrac = 13/14;
+        var mx = mxFrac * w;
+        var my = h * (6/7 - Math.min(moonAlt, 70) / 70 * 5/7);
+        if (my < mr * 2) my = mr * 2;
+        var litAlpha = (LAW.three + LAW.seven * illumFrac) / (LAW.three + LAW.seven);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.2832); ctx.clip();
+        ctx.fillStyle = 'rgba(16,24,39,.55)';
+        ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+        ctx.fillStyle = 'rgba(236,233,225,' + litAlpha.toFixed(3) + ')';
+        /* lit half, then the terminator ellipse adds or removes */
+        if (waxing) ctx.fillRect(mx, my - mr, mr, mr * 2);
+        else ctx.fillRect(mx - mr, my - mr, mr, mr * 2);
+        var termRx = Math.abs(Math.cos(2*Math.PI*age/SYN)) * mr;
         ctx.beginPath();
-        ctx.arc(mx, my, mr, 0, 6.2832);
-        ctx.fillStyle = 'rgba(236,233,225,' + (0.35 + 0.65*illumFrac).toFixed(3) + ')';
+        ctx.ellipse(mx, my, termRx, mr, 0, 0, 6.2832);
+        if ((waxing && illumFrac > .5) || (!waxing && illumFrac < .5)) {
+          ctx.fillStyle = 'rgba(236,233,225,' + litAlpha.toFixed(3) + ')';
+        } else {
+          ctx.fillStyle = 'rgba(16,24,39,.55)';
+        }
         ctx.fill();
-        var shadowX = mx + (waxing ? -1 : 1) * 2 * mr * illumFrac;
-        ctx.beginPath();
-        ctx.arc(shadowX, my, mr, 0, 6.2832);
-        ctx.fillStyle = 'rgba(16,24,39,.94)';
-        ctx.fill();
+        ctx.restore();
         ctx.beginPath();
         ctx.arc(mx, my, mr, 0, 6.2832);
         ctx.strokeStyle = 'rgba(211,168,60,' + (lamp * LAW.three / LAW.seven).toFixed(3) + ')';
