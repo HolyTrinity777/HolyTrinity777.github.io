@@ -20,15 +20,65 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* ================================================================
+   THE NUMBER LAW — form only, never fortune.
+   One law governs every parameter of this page:
+     3  first–middle–last: the threshold unfolds in three phases,
+        sections open–hold–close in three beats.
+     5  five gates: the season's light enters by one of five gates;
+        composition is offset by five-sevenths, never mirror-perfect.
+     7  seven lamps, seven star classes, spacing and type built
+        from the unit 7px in 3:5:7 integer ratios, motion in
+        multiples of seven-tenths of a second. The seventh day rests.
+     777 the seed root and the star count: the same sky all day,
+        for every visitor.
+   Real heaven is obeyed, not imitated: sun altitude over Imphal
+   sets the gold, moon illumination sets the moon, the sun's season
+   sets the gate. The numbers govern form; they claim nothing
+   about any visitor. Genesis 1:14 stands over all of it.
+   ================================================================ */
 :root{
   color-scheme:dark;
   --bg:#101827; --surface:#162136; --ink:#ece9e1; --muted:#a7abb6;
   --line:#2a364d; --gold:#d3a83c; --gold-soft:#2a2413; --navy:#b9c8e8;
-  --chip:#1a2438; --shadow:0 18px 44px rgba(0,0,0,.45);
-  /* Lamp-light intensity, set by script from the real sun state over
-     Imphal (0.35 deep night … 1 full day). Gold is lamp-light only. */
+  --chip:#1a2438; --shadow:0 21px 49px rgba(0,0,0,.45);
+
+  /* The unit and its measures: every space is 7px counted out,
+     weighted to 3, 5 and 7 — temple integer proportion, not taste. */
+  --u:7px;
+  --s3:calc(var(--u)*3);   /* 21px */
+  --s5:calc(var(--u)*5);   /* 35px */
+  --s7:calc(var(--u)*7);   /* 49px */
+  --s10:calc(var(--u)*10); /* 70px = 3 + 7, the section breath */
+
+  /* Type scale from the same unit: 2u small, 2.5u body, 3u, 4u,
+     5u, 6u, 7u, 11u display. Line-height 11/7 body, 8/7 display. */
+  --t-small:calc(var(--u)*2);
+  --t-body:calc(var(--u)*2.5);
+  --t-3:calc(var(--u)*3);
+  --t-4:calc(var(--u)*4);
+  --t-5:calc(var(--u)*5);
+  --t-6:calc(var(--u)*6);
+  --t-7:calc(var(--u)*7);
+  --t-11:calc(var(--u)*11);
+
+  /* Motion: one phase is seven-tenths of a second; a beat is a
+     tenth of a phase. Nothing moves on any other clock.
+     --tempo rises to 7/5 on the seventh day: the page rests,
+     dimmer and stiller. Set by script from the real weekday. */
+  --beat:.07s;
+  --phase:.7s;
+  --tempo:1;
+
+  /* Lamp-light, set by script from the real sun altitude over
+     Imphal in seven steps (3+level)/(3+7). Gold is lamp-light only.
+     --light-x is the gate the season's light enters by, as a
+     fraction of the width; before script runs it rests at 5/7 —
+     the deliberate asymmetry, never mirror-perfect. */
   --lamp:.55;
+  --light-x:calc(500%/7);
 }
+html.rest-day{--tempo:1.4} /* 7/5 — seventh-day rest */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
@@ -39,71 +89,85 @@ body{
     radial-gradient(120% 70% at 50% 0%, #141f33 0%, var(--bg) 55%, #0c1220 100%);
   background-color:var(--bg);
   font-family:"Public Sans",system-ui,-apple-system,sans-serif;
-  font-size:17px; line-height:1.62;
+  font-size:var(--t-body); line-height:calc(11/7);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 a{color:inherit}
-.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:calc(var(--u)*150);margin:0 auto;padding:0 var(--s3)}
+h1,h2,h3{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:calc(8/7);margin:0}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 
-/* ---------- hero: the one threshold ---------- */
-/* Entrance only: a gated square, one gold line, light changing state
-   once as the visitor arrives. Nothing here repeats below. */
+/* ---------- hero: the one threshold, in three phases ---------- */
+/* Phase one (first): the gold line draws and the sky resolves.
+   Phase two (middle): the crown point ignites.
+   Phase three (last): the name and content reveal.
+   Each phase is one --phase long, sequenced by the law.
+   Entrance only; nothing here repeats below. */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
-  background:radial-gradient(90% 120% at 72% 30%, #18253d 0%, var(--bg) 58%, #0b111e 100%)}
+  background:radial-gradient(90% 120% at var(--light-x) calc(300%/7), #18253d 0%, var(--bg) 58%, #0b111e 100%)}
 #sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  animation:sky-resolve 2.1s ease-out both}
+  animation:sky-resolve calc(var(--phase)*var(--tempo)) ease-out both}
 @keyframes sky-resolve{from{opacity:0}to{opacity:1}}
-.horizon{position:absolute;left:-10%;right:-10%;bottom:-46%;height:70%;pointer-events:none;
-  background:radial-gradient(50% 100% at 50% 100%, rgba(211,168,60,.20), rgba(211,168,60,0) 70%);
+.horizon{position:absolute;left:-10%;right:-10%;bottom:-49%;height:70%;pointer-events:none;
+  background:radial-gradient(50% 100% at var(--light-x) 100%, rgba(211,168,60,.20), rgba(211,168,60,0) 70%);
   opacity:var(--lamp)}
-.hero::before,.hero::after{ /* three concentric rings, honestly offset */
-  content:"";position:absolute;inset:auto -12% -52% auto;width:700px;height:700px;
+.hero::before,.hero::after{ /* three concentric rings, centred on the gate of light */
+  content:"";position:absolute;width:calc(var(--u)*100);height:calc(var(--u)*100);
+  left:calc(var(--light-x) - var(--u)*50);bottom:calc(var(--u)*-50);
   border:1px solid var(--line);border-radius:50%;opacity:.7;pointer-events:none;
 }
 .hero::after{
-  border-color:rgba(211,168,60,.30);opacity:calc(.35 + var(--lamp)*.45);
-  transform:scale(.72);
+  border-color:rgba(211,168,60,.30);opacity:calc(3/7 + var(--lamp)*3/7);
+  transform:scale(calc(5/7));
 }
-.gate{position:absolute;inset:14px;pointer-events:none}
+.gate{position:absolute;inset:calc(var(--u)*2);pointer-events:none;
+  animation:sky-resolve calc(var(--phase)*var(--tempo)) ease-out both}
 .gate i{position:absolute;display:block;background:var(--line)}
-.gate .gt-l{top:0;left:0;height:1px;width:calc(50% - 35px)}
-.gate .gt-r{top:0;right:0;height:1px;width:calc(50% - 35px)}
+.gate .gt-l{top:0;left:0;height:1px;width:calc(50% - var(--s5))}
+.gate .gt-r{top:0;right:0;height:1px;width:calc(50% - var(--s5))}
 .gate .g-l{top:0;left:0;width:1px;height:100%}
 .gate .g-r{top:0;right:0;width:1px;height:100%}
-.gate .bindu{top:-2.5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;
+/* Phase two: the crown point ignites, one phase after the line. */
+.gate .bindu{top:calc(var(--u)/-2);left:50%;width:var(--u);height:var(--u);
+  margin-left:calc(var(--u)/-2);border-radius:50%;
   background:var(--gold);opacity:var(--lamp);
-  box-shadow:0 0 14px 3px rgba(211,168,60,.55);
-  animation:bindu-ignite 2.1s ease-out both}
+  box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.55);
+  animation:bindu-ignite calc(var(--phase)*var(--tempo)) ease-out
+    calc(var(--phase)*var(--tempo)) both}
 @keyframes bindu-ignite{0%{opacity:0;box-shadow:0 0 0 0 rgba(211,168,60,0)}
-  100%{opacity:var(--lamp);box-shadow:0 0 14px 3px rgba(211,168,60,.55)}}
-.threshold{position:absolute;left:14px;right:14px;bottom:14px;height:1px;pointer-events:none;
+  100%{opacity:var(--lamp);box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.55)}}
+/* Phase one: the threshold line draws, first of the three. */
+.threshold{position:absolute;left:calc(var(--u)*2);right:calc(var(--u)*2);
+  bottom:calc(var(--u)*2);height:1px;pointer-events:none;
   background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);
-  opacity:calc(.45 + var(--lamp)*.55);transform-origin:50% 50%;
-  animation:threshold-draw 2.1s cubic-bezier(.22,.8,.3,1) both}
+  opacity:calc(3/7 + var(--lamp)*4/7);transform-origin:50% 50%;
+  animation:threshold-draw calc(var(--phase)*var(--tempo)) cubic-bezier(.22,.8,.3,1) both}
 @keyframes threshold-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.threshold i{position:absolute;top:-3px;width:1px;height:7px;background:var(--gold)}
+.threshold i{position:absolute;top:calc(var(--u)/-2 + .5px);width:1px;height:var(--u);background:var(--gold)}
 .threshold .t1{left:0}.threshold .t2{left:50%}.threshold .t3{right:0}
-.hero-inner{position:relative;z-index:1;padding-top:70px;padding-bottom:63px}
-.sky-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:35px}
-.lamps{display:inline-flex;gap:7px;align-items:center}
-.lamps i{width:5px;height:5px;border-radius:50%;background:#33415c;display:block}
+/* Phase three: the name reveals, two phases after the line. */
+.hero-inner{position:relative;z-index:1;padding-top:var(--s10);padding-bottom:calc(var(--u)*9);
+  animation:name-reveal calc(var(--phase)*var(--tempo)) ease-out
+    calc(var(--phase)*2*var(--tempo)) both}
+@keyframes name-reveal{from{opacity:calc(3/7);transform:translateY(var(--u))}to{opacity:1;transform:none}}
+.sky-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u) calc(var(--u)*2);margin-top:var(--s5)}
+.lamps{display:inline-flex;gap:var(--u);align-items:center}
+.lamps i{width:var(--u);height:var(--u);border-radius:50%;background:#33415c;display:block}
 .lamps i.lit{background:var(--gold);opacity:var(--lamp);
-  box-shadow:0 0 10px 2px rgba(211,168,60,.5)}
-.sky-fact{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;color:var(--muted);margin:0}
+  box-shadow:0 0 calc(var(--u)*1.5) calc(var(--u)/2) rgba(211,168,60,.5)}
+.sky-fact{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);line-height:calc(12/7);color:var(--muted);margin:0}
 .sky-fact b{color:var(--ink);font-weight:500}
 .sky-fact .signs{color:var(--navy)}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
-h1{font-size:clamp(42px,7.4vw,76px);letter-spacing:.01em;max-width:14ch}
-.role{font-size:clamp(19px,2.6vw,24px);color:var(--navy);margin:16px 0 0;font-weight:600}
-.lede{max-width:62ch;color:var(--muted);font-size:18px;margin:16px 0 0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
+h1{font-size:clamp(var(--t-6),7.4vw,var(--t-11));letter-spacing:.01em;max-width:14ch}
+.role{font-size:clamp(var(--t-3),2.8vw,var(--t-4));color:var(--navy);margin:calc(var(--u)*2) 0 0;font-weight:600}
+.lede{max-width:63ch;color:var(--muted);font-size:calc(var(--u)*2.5);margin:calc(var(--u)*2) 0 0}
 .lede strong{color:var(--ink)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-top:var(--s5)}
 .btn{
-  display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;
-  font-weight:600;font-size:16px;text-decoration:none;border:1px solid #3a4763;
-  transition:transform .15s ease, background .15s ease;
+  display:inline-flex;align-items:center;min-height:var(--s7);padding:calc(var(--u)*2) var(--s3);border-radius:999px;
+  font-weight:600;font-size:calc(var(--u)*2.25);text-decoration:none;border:1px solid #3a4763;
+  transition:transform calc(var(--beat)*2) ease, background calc(var(--beat)*2) ease;
   max-width:100%;overflow-wrap:anywhere;text-align:center;
 }
 .proof>*{min-width:0}
@@ -113,15 +177,15 @@ h1{font-size:clamp(42px,7.4vw,76px);letter-spacing:.01em;max-width:14ch}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn:hover{transform:translateY(-1px)}
-.built{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted)}
+.built{margin-top:calc(var(--u)*4);font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*2);color:var(--muted)}
 .built b{color:var(--gold);font-weight:500}
 
 /* ---------- proof strip ---------- */
 .proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.proof a,.proof div{padding:26px 22px;text-decoration:none;border-left:1px solid var(--line)}
+.proof>a{padding:calc(var(--u)*4) var(--s3);text-decoration:none;border-left:1px solid var(--line)}
 .proof>:first-child{border-left:none;padding-left:0}
-.proof .num{font-family:"Marcellus",serif;font-size:clamp(28px,4vw,42px);line-height:1}
-.proof .lbl{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.45}
+.proof .num{font-family:"Marcellus",serif;font-size:clamp(var(--t-4),4.2vw,var(--t-6));line-height:1}
+.proof .lbl{color:var(--muted);font-size:var(--t-small);margin-top:var(--u);line-height:calc(10/7)}
 .proof a:hover .num{color:var(--gold)}
 @media(max-width:760px){
   .proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -130,89 +194,102 @@ h1{font-size:clamp(42px,7.4vw,76px);letter-spacing:.01em;max-width:14ch}
   .proof>:nth-child(odd){border-left:none;padding-left:0}
 }
 
-/* ---------- sections ---------- */
-/* Felt order: 3–5–7 rhythm (70px section breath, 35px measures),
-   one quiet central axis the eye never has to notice. */
+/* ---------- sections: open, hold, close ---------- */
+/* The 3–5–7 rhythm holds underneath: 70px section breath, 35px
+   measures, one quiet central axis. Each section reveals in three
+   beats — head opens, measure holds, body closes — staggered by
+   three beats each, one phase long. Script arms the waiting state
+   only when motion is welcome; without script, all stands open. */
 main{position:relative}
 main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;
   background:linear-gradient(180deg,transparent,rgba(42,54,77,.32) 12%,rgba(42,54,77,.32) 88%,transparent);
   pointer-events:none}
 main>*{position:relative}
-section{padding:70px 0 7px}
-.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
-.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:14px}
-h2{font-size:clamp(30px,4.6vw,44px)}
-.sec-sub{color:var(--muted);max-width:66ch;margin:6px 0 30px}
+section{padding:var(--s10) 0 var(--u)}
+.law-wait>*{opacity:calc(6/7);transform:translateY(var(--u))}
+.law-open>*{opacity:1;transform:none;
+  transition:opacity calc(var(--phase)*var(--tempo)) ease-out,
+             transform calc(var(--phase)*var(--tempo)) ease-out}
+.law-open>*:nth-child(2){transition-delay:calc(var(--beat)*3*var(--tempo))}
+.law-open>*:nth-child(3){transition-delay:calc(var(--beat)*6*var(--tempo))}
+.law-open>*:nth-child(n+4){transition-delay:calc(var(--beat)*9*var(--tempo))}
+.sec-head{display:flex;align-items:baseline;gap:calc(var(--u)*2);margin-bottom:var(--u)}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:var(--t-small)}
+h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
+.sec-sub{color:var(--muted);max-width:63ch;margin:var(--u) 0 calc(var(--u)*4)}
 
-/* system diagram */
-.system{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
-.organ{padding:24px 20px 26px;border-left:1px solid var(--line);text-decoration:none;display:block}
+/* system diagram: five surfaces, the five made visible */
+.system{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--s3);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.organ{padding:var(--s3) var(--s3) calc(var(--u)*4);border-left:1px solid var(--line);text-decoration:none;display:block;
+  transition:background calc(var(--beat)*3) ease}
 .organ:first-child{border-left:none}
 .organ:hover{background:var(--gold-soft)}
-.organ .fn{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
-.organ h3{font-size:21px;margin:8px 0 8px}
-.organ p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
-.organ .stat{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink)}
+.organ .fn{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.organ h3{font-size:var(--t-3);margin:var(--u) 0}
+.organ p{margin:0;color:var(--muted);font-size:calc(var(--u)*2);line-height:calc(11/7)}
+.organ .stat{margin-top:calc(var(--u)*2);font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);color:var(--ink)}
 @media(max-width:900px){.system{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.organ{border-top:1px solid var(--line)}.organ:nth-child(-n+2){border-top:none}.organ:nth-child(odd){border-left:none}.organ:last-child{grid-column:1/-1}}
 @media(max-width:520px){.system{grid-template-columns:1fr}.organ{border-left:none;border-top:1px solid var(--line)}.organ:first-child{border-top:none}}
-.core-note{margin-top:16px;color:var(--muted);font-size:15px}
+.core-note{margin-top:calc(var(--u)*2);color:var(--muted);font-size:calc(var(--u)*2.25)}
 .core-note b{color:var(--ink)}
 
 /* legend + filters */
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:var(--u);margin:0 0 var(--u)}
 .tag{
-  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--muted);white-space:nowrap;
+  font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);letter-spacing:.06em;text-transform:uppercase;
+  padding:calc(var(--u)/2) calc(var(--u)*1.5);border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--muted);white-space:nowrap;
 }
 .tag.doc{color:var(--gold);border-color:var(--gold)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.filters{display:flex;flex-wrap:wrap;gap:var(--u);margin:var(--s3) 0 var(--u)}
 .filters button{
-  min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;
+  min-height:calc(var(--u)*6);padding:var(--u) calc(var(--u)*2);border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:calc(var(--u)*2);font-weight:600;cursor:pointer;
+  transition:background calc(var(--beat)*2) ease, color calc(var(--beat)*2) ease;
 }
 .filters button[aria-pressed="true"]{background:var(--gold);color:#101827;border-color:var(--gold)}
 
 /* timeline */
-.timeline{margin-top:14px;border-top:1px solid var(--line)}
-.entry{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 26px;padding:26px 4px;border-bottom:1px solid var(--line);align-items:start}
+.timeline{margin-top:calc(var(--u)*2);border-top:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:calc(var(--u)*21) minmax(0,1fr) auto;gap:var(--u) calc(var(--u)*4);padding:calc(var(--u)*4) var(--u);border-bottom:1px solid var(--line);align-items:start}
 .entry[hidden]{display:none}
-.entry .when{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--gold);padding-top:5px}
-.entry h3{font-size:23px}
-.entry p{margin:7px 0 0;color:var(--muted);max-width:68ch;font-size:15.5px}
+.entry .when{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*2);color:var(--gold);padding-top:calc(var(--u)/2)}
+.entry h3{font-size:var(--t-3)}
+.entry p{margin:var(--u) 0 0;color:var(--muted);max-width:63ch;font-size:calc(var(--u)*2.25)}
 .entry p b{color:var(--ink);font-weight:600}
-.entry .go{align-self:center;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.entry .go{align-self:center;display:flex;flex-direction:column;gap:var(--u);align-items:stretch}
 .go a{
-  display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--line);
-  border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;background:var(--surface);white-space:nowrap;
+  display:inline-flex;align-items:center;min-height:calc(var(--u)*6);padding:var(--u) calc(var(--u)*2);border:1px solid var(--line);
+  border-radius:999px;text-decoration:none;font-size:var(--t-small);font-weight:600;background:var(--surface);white-space:nowrap;
+  transition:border-color calc(var(--beat)*2) ease, color calc(var(--beat)*2) ease;
 }
 .go a:hover{border-color:var(--gold);color:var(--gold)}
-.entry .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.entry .tags{display:flex;flex-wrap:wrap;gap:var(--u);margin-top:calc(var(--u)*2)}
 @media(max-width:720px){
   .entry{grid-template-columns:1fr}
   .entry .when{padding-top:0}
-  .entry .go{margin-top:6px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .entry .go{margin-top:var(--u);flex-direction:row;flex-wrap:wrap;align-items:center}
 }
 
 /* writing / principles */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
-.card h3{font-size:24px;margin-bottom:10px}
-.card p{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--s3);padding:calc(var(--u)*4);box-shadow:var(--shadow)}
+.card h3{font-size:var(--t-3);margin-bottom:calc(var(--u)*2)}
+.card p{color:var(--muted);margin:0 0 calc(var(--u)*2);font-size:calc(var(--u)*2.25)}
 .card p:last-child{margin-bottom:0}
-.card ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
-.card li{margin:7px 0}
+.card ul{margin:0;padding-left:var(--s3);color:var(--muted);font-size:calc(var(--u)*2.25)}
+.card li{margin:var(--u) 0}
 .card li b{color:var(--ink)}
 
 /* contact */
-.contact{margin:70px 0 0;border-top:1px solid var(--line);padding:70px 0 70px;text-align:left}
-.contact h2{max-width:18ch}
-.contact .sec-sub{margin-bottom:26px}
-.contact-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.copy-note{font-size:14px;color:var(--muted);min-height:20px;margin-top:14px}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-footer .glory{font-family:"Marcellus",serif;font-size:16px;color:var(--ink)}
+.contact{margin:var(--s10) 0 0;border-top:1px solid var(--line);padding:var(--s10) 0 var(--s10);text-align:left}
+.contact h2{max-width:21ch}
+.contact .sec-sub{margin-bottom:calc(var(--u)*4)}
+.contact-grid{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);align-items:center}
+.copy-note{font-size:var(--t-small);color:var(--muted);min-height:var(--s3);margin-top:calc(var(--u)*2)}
+footer{border-top:1px solid var(--line);padding:calc(var(--u)*4) 0 calc(var(--u)*6);color:var(--muted);font-size:var(--t-small)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*4);justify-content:space-between}
+footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.25);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -475,15 +552,30 @@ footer .glory{font-family:"Marcellus",serif;font-size:16px;color:var(--ink)}
 
 <script>
 (function(){
-  /* ---- The adaptive sky: computed, never invented ----
-     Reference place is Imphal (24.80756, 93.92864), stated on the page.
-     Sunrise/sunset by the standard solar algorithm (zenith 90.833°,
-     about a minute accurate); moon illumination from the synodic month.
-     The starfield is decorative and labelled as drawn: FNV-1a hash of
-     "777:" + the Imphal date seeds a Mulberry32 generator, so every
-     visitor on the same day sees the same 777 stars. No prediction,
-     no personalisation — the lights mark seasons, they do not speak. */
+  /* ================================================================
+     THE NUMBER LAW — the algorithm obeys it, it is not decoration.
+     Every visual parameter below is derived from this one object,
+     or from a real computed fact about the heaven over Imphal.
+     There are no ungoverned values and no ungoverned randomness:
+     the only randomness is the seeded generator, and its seed
+     root is 777.
+       3   — three threshold phases (in the stylesheet, sequenced
+             by --phase); sections open–hold–close in three beats.
+       5   — five gates: the sun's season (its declination) chooses
+             which of five gates the light enters by.
+       7   — seven lamps for the day of seven; seven star classes;
+             gold in seven steps of sun altitude, seven degrees
+             apart; the seventh day rests — dimmer, stiller.
+       777 — seed root and star count. Same sky all day, for
+             every visitor; tomorrow the sky turns.
+     The numbers govern form only. Nothing here predicts, and
+     nothing is personalised: the lights mark seasons under the
+     Heavenly Father who made them (Genesis 1:14).
+     ================================================================ */
+  var LAW = { three: 3, five: 5, seven: 7, seed777: 777 };
+
   try {
+    /* Reference place is Imphal, stated on the page. */
     var LAT = 24.80756, LON = 93.92864, TZ = 5.5;
     var now = new Date();
     var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata',
@@ -492,12 +584,14 @@ footer .glory{font-family:"Marcellus",serif;font-size:16px;color:var(--ink)}
     var P = {}; parts.forEach(function(p){ P[p.type] = parseInt(p.value, 10); });
     var dateKey = P.year + '-' + ('0'+P.month).slice(-2) + '-' + ('0'+P.day).slice(-2);
     var istMinutes = P.hour * 60 + P.minute;
+    var dayOfYear = Math.floor((Date.UTC(P.year, P.month-1, P.day) -
+      Date.UTC(P.year, 0, 0)) / 86400000);
 
+    /* Sunrise and sunset by the standard solar algorithm
+       (zenith 90.833 degrees, about a minute accurate). */
     function sunTime(isRise){
-      var start = Date.UTC(P.year, 0, 0);
-      var N = Math.floor((Date.UTC(P.year, P.month-1, P.day) - start) / 86400000);
       var lngHour = LON / 15;
-      var t = N + ((isRise ? 6 : 18) - lngHour) / 24;
+      var t = dayOfYear + ((isRise ? 6 : 18) - lngHour) / 24;
       var M = 0.9856 * t - 3.289;
       var L = (M + 1.916*Math.sin(M*Math.PI/180) + 0.020*Math.sin(2*M*Math.PI/180) + 282.634) % 360;
       var RA = Math.atan(0.91764 * Math.tan(L*Math.PI/180)) * 180/Math.PI;
@@ -515,32 +609,74 @@ footer .glory{font-family:"Marcellus",serif;font-size:16px;color:var(--ink)}
     }
     var sunrise = sunTime(true), sunset = sunTime(false);
 
-    /* Lamp-light follows the real sun state, monotonically. */
-    var lamp;
-    if (istMinutes >= sunrise && istMinutes <= sunset) {
-      lamp = 0.55 + 0.45 * Math.sin(Math.PI * (istMinutes - sunrise) / (sunset - sunrise));
-    } else {
-      var toSun = Math.min(Math.abs(istMinutes - sunrise), Math.abs(istMinutes - sunset),
-                           1440 - Math.abs(istMinutes - sunrise), 1440 - Math.abs(istMinutes - sunset));
-      lamp = 0.35 + 0.20 * Math.max(0, 1 - toSun / 70);
-    }
+    /* The sun's real place: declination and altitude over Imphal
+       now, by the NOAA fractional-year equations. Declination is
+       the season; altitude is the light. Both are computed facts,
+       obeyed — never imitated, never read for meaning. */
+    var gamma = 2*Math.PI/365 * (dayOfYear - 1 + (P.hour - 12)/24);
+    var decl = 0.006918 - 0.399912*Math.cos(gamma) + 0.070257*Math.sin(gamma)
+      - 0.006758*Math.cos(2*gamma) + 0.000907*Math.sin(2*gamma)
+      - 0.002697*Math.cos(3*gamma) + 0.00148*Math.sin(3*gamma); /* radians */
+    var eqTime = 229.18 * (0.000075 + 0.001868*Math.cos(gamma)
+      - 0.032077*Math.sin(gamma) - 0.014615*Math.cos(2*gamma)
+      - 0.040849*Math.sin(2*gamma)); /* minutes */
+    var solarMinutes = istMinutes + eqTime + 4*LON - 60*TZ;
+    var hourAngle = (solarMinutes/4 - 180) * Math.PI/180;
+    var latRad = LAT * Math.PI/180;
+    var altitude = Math.asin(Math.sin(latRad)*Math.sin(decl) +
+      Math.cos(latRad)*Math.cos(decl)*Math.cos(hourAngle)) * 180/Math.PI;
+    var declDeg = decl * 180/Math.PI;
+
+    /* Weekday of seven: Monday is the first lamp, Sunday the
+       seventh — and the seventh day rests. */
+    var dow = new Date(Date.UTC(P.year, P.month-1, P.day)).getUTCDay();
+    var dayOfSeven = dow === 0 ? LAW.seven : dow;
+    var restDay = dayOfSeven === LAW.seven;
+    if (restDay) document.documentElement.className += ' rest-day';
+    var lampEls = document.querySelectorAll('#lamps i');
+    if (lampEls[dayOfSeven - 1]) lampEls[dayOfSeven - 1].className = 'lit';
+
+    /* Gold in seven steps: one step for every seven degrees of
+       sun altitude — the horizon itself is the second step, full
+       gold only above five sevens of altitude, deep night the
+       first. The lamp value is (3 + level) / (3 + 7) — three of
+       mercy under seven of light, so the lamp never wholly goes
+       out. On the seventh day the gold dims by five-sevenths: rest. */
+    var lampLevel = Math.floor(altitude / LAW.seven) + 2;
+    if (lampLevel < 1) lampLevel = 1;
+    if (lampLevel > LAW.seven) lampLevel = LAW.seven;
+    var lamp = (LAW.three + lampLevel) / (LAW.three + LAW.seven);
+    if (restDay) lamp = lamp * LAW.five / LAW.seven;
     document.documentElement.style.setProperty('--lamp', lamp.toFixed(3));
 
-    /* Moon: age from the 6 Jan 2000 new moon, synodic month 29.530588853 d. */
+    /* Five gates: the sun's declination travels between its two
+       turnings, about 23.44 degrees north and south. That road is
+       divided into five gates; the season's gate is where the
+       light enters, at gate/(5+1) of the width — off-centre by
+       law, five-sevenths at the far gate, never mirror-perfect. */
+    var TILT = 23.44;
+    var gate = Math.floor((declDeg + TILT) / (2*TILT/LAW.five)) + 1;
+    if (gate < 1) gate = 1;
+    if (gate > LAW.five) gate = LAW.five;
+    var lightX = gate / (LAW.five + 1) * 100;
+    document.documentElement.style.setProperty('--light-x', lightX.toFixed(3) + '%');
+    document.documentElement.setAttribute('data-gate-of-five', gate);
+    document.documentElement.setAttribute('data-day-of-seven', dayOfSeven);
+    document.documentElement.setAttribute('data-lamp-of-seven', lampLevel);
+
+    /* Moon: age from the 6 Jan 2000 new moon, synodic month
+       29.530588853 days. Illumination sets the drawn moon;
+       waxing or waning sets which side the shadow keeps. */
     var SYN = 29.530588853;
     var age = ((now.getTime() - Date.UTC(2000,0,6,18,14)) / 86400000) % SYN;
     if (age < 0) age += SYN;
-    var illum = Math.round((1 - Math.cos(2*Math.PI*age/SYN)) / 2 * 100);
+    var illumFrac = (1 - Math.cos(2*Math.PI*age/SYN)) / 2;
+    var illum = Math.round(illumFrac * 100);
+    var waxing = age < SYN/2;
     var phase = age < 1.85 ? 'new' : age < 5.54 ? 'waxing crescent' :
       age < 9.23 ? 'first quarter' : age < 12.92 ? 'waxing gibbous' :
       age < 16.61 ? 'full' : age < 20.30 ? 'waning gibbous' :
       age < 23.99 ? 'last quarter' : age < 27.68 ? 'waning crescent' : 'new';
-
-    /* Weekday of seven: Monday is the first lamp, Sunday the seventh. */
-    var dow = new Date(Date.UTC(P.year, P.month-1, P.day)).getUTCDay();
-    var dayOfSeven = dow === 0 ? 7 : dow;
-    var lampEls = document.querySelectorAll('#lamps i');
-    if (lampEls[dayOfSeven - 1]) lampEls[dayOfSeven - 1].className = 'lit';
 
     function fmt(mins){
       var h = Math.floor(mins / 60), m = Math.round(mins % 60);
@@ -556,11 +692,20 @@ footer .glory{font-family:"Marcellus",serif;font-size:16px;color:var(--ink)}
     document.getElementById('sky-fact').innerHTML =
       '<b>Imphal sky, ' + dayName + '</b> — Sunrise ' + fmt(sunrise) + ' IST · Sunset ' +
       fmt(sunset) + ' IST · Moon ' + illum + '% ' + phase + ' · ' + sunState +
-      '. Day ' + dayOfSeven + ' of seven. The lights <span class="signs">“for signs and for seasons”</span> ' +
+      '. Day ' + dayOfSeven + ' of seven · light by gate ' + gate + ' of five' +
+      (restDay ? ' · the seventh day rests — dimmer, stiller' : '') +
+      '. The lights <span class="signs">“for signs and for seasons”</span> ' +
       '(Genesis 1:14) — created signs, under the Heavenly Father who made them. ' +
-      '777 stars drawn from today’s date — the same sky for every visitor today.';
+      LAW.seed777 + ' stars drawn from today’s date — the same sky for every visitor today.';
 
-    /* Deterministic starfield: same seed, same sky, every device. */
+    /* The sky itself. Seed root 777 combined with the Imphal date
+       by FNV-1a, then a Mulberry32 generator: deterministic, the
+       same 777 stars on every device today. Stars fall into seven
+       brightness classes by a magnitude-like power law — the
+       exponent is seven-thirds, so the bright are few and the
+       faint are many, as in any true sky. One star in seven is
+       gold. Stars yield to daylight by the lamp, and on the
+       seventh day the whole sky dims by five-sevenths. */
     var canvas = document.getElementById('sky');
     function drawSky(){
       var hero = canvas.parentElement;
@@ -569,37 +714,103 @@ footer .glory{font-family:"Marcellus",serif;font-size:16px;color:var(--ink)}
       canvas.width = w * dpr; canvas.height = h * dpr;
       var ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
-      var seed = 0x811c9dc5, key = '777:' + dateKey;
-      for (var i = 0; i < key.length; i++) {
-        seed ^= key.charCodeAt(i);
-        seed = Math.imul(seed, 0x01000193) >>> 0;
+      var hash = 0x811c9dc5;
+      for (var i = 0; i < dateKey.length; i++) {
+        hash ^= dateKey.charCodeAt(i);
+        hash = Math.imul(hash, 0x01000193) >>> 0;
       }
-      var a = seed;
+      var a = (hash ^ Math.imul(LAW.seed777, 0x9E3779B1)) >>> 0;
       function rand(){
         a |= 0; a = a + 0x6D2B79F5 | 0;
         var t = Math.imul(a ^ a >>> 15, 1 | a);
         t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
         return ((t ^ t >>> 14) >>> 0) / 4294967296;
       }
-      var night = 1.15 - lamp; /* stars yield to daylight */
-      for (var s = 0; s < 777; s++) {
+      var starLight = 1 - lamp * LAW.five / LAW.seven;
+      if (restDay) starLight = starLight * LAW.five / LAW.seven;
+      for (var s = 0; s < LAW.seed777; s++) {
         var x = rand() * w, y = rand() * h;
-        var r = 0.4 + 1.4 * Math.pow(rand(), 3);
-        var alpha = (0.18 + 0.72 * Math.pow(rand(), 2)) * night;
+        var cls = 1 + Math.floor(LAW.seven * Math.pow(rand(), LAW.seven/LAW.three));
+        if (cls > LAW.seven) cls = LAW.seven;
+        var r = cls / 4; /* class of seven, quarter-unit steps */
+        var alpha = Math.pow((LAW.three + cls) / (LAW.three + LAW.seven), 2) * starLight;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, 6.2832);
-        ctx.fillStyle = rand() < 0.12
+        ctx.fillStyle = rand() < 1/LAW.seven
           ? 'rgba(211,168,60,' + alpha.toFixed(3) + ')'
           : 'rgba(236,233,225,' + alpha.toFixed(3) + ')';
         ctx.fill();
+      }
+
+      /* The five gates marked on the crown line: five ticks at
+         gate/(5+1) of the width, the season's gate lit gold and
+         standing twice as tall. Felt order, stated in the line
+         of facts below — not a symbol to decode for fortune. */
+      for (var g = 1; g <= LAW.five; g++) {
+        var gx = g / (LAW.five + 1) * w;
+        var active = g === gate;
+        ctx.beginPath();
+        ctx.moveTo(gx, LAW.seven * 2);
+        ctx.lineTo(gx, LAW.seven * 2 + (active ? LAW.seven * 2 : LAW.seven));
+        ctx.strokeStyle = active
+          ? 'rgba(211,168,60,' + (lamp).toFixed(3) + ')'
+          : 'rgba(42,54,77,.9)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      /* The moon, drawn by its real illumination: a disc of
+         radius two units in the gate's far corner, its shadow
+         keeping the side the phase commands — waxing, the shadow
+         holds the left; waning, the right. At new moon only the
+         faint ring stands, as it should. */
+      var mr = LAW.seven * 2;
+      var mx = w - LAW.seven * 6, my = LAW.seven * 6;
+      if (mx > mr * 3) {
+        ctx.beginPath();
+        ctx.arc(mx, my, mr, 0, 6.2832);
+        ctx.fillStyle = 'rgba(236,233,225,' + (0.35 + 0.65*illumFrac).toFixed(3) + ')';
+        ctx.fill();
+        var shadowX = mx + (waxing ? -1 : 1) * 2 * mr * illumFrac;
+        ctx.beginPath();
+        ctx.arc(shadowX, my, mr, 0, 6.2832);
+        ctx.fillStyle = 'rgba(16,24,39,.94)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(mx, my, mr, 0, 6.2832);
+        ctx.strokeStyle = 'rgba(211,168,60,' + (lamp * LAW.three / LAW.seven).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.stroke();
       }
     }
     drawSky();
     var resizeTimer;
     window.addEventListener('resize', function(){
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(drawSky, 180);
+      /* Redraw after three beats of stillness — the law's clock. */
+      resizeTimer = setTimeout(drawSky, 70 * LAW.three);
     });
+
+    /* Sections open–hold–close: armed only when motion is
+       welcome, revealed as each section enters, in three beats.
+       Without script or with reduced motion, all stands open. */
+    var reduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && 'IntersectionObserver' in window) {
+      var regions = document.querySelectorAll('main section');
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) {
+            en.target.className += ' law-open';
+            io.unobserve(en.target);
+          }
+        });
+      }, {rootMargin: '0px 0px -7% 0px'});
+      regions.forEach(function(sec){
+        sec.className += ' law-wait';
+        io.observe(sec);
+      });
+    }
   } catch (e) { /* static fallback stands: rings, gate, threshold, words */ }
 
   var buttons = document.querySelectorAll('.filters button');
