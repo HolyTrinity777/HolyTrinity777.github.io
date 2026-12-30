@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Yoihenba Sougaijam — independent researcher and architect of sovereign AI systems. Public work, evidence, and contact. Built from a phone in Imphal.">
 <link rel="canonical" href="https://holytrinity777.github.io/">
 <meta property="og:type" content="website">
@@ -13,25 +13,18 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Yoihenba Sougaijam — Sovereign AI Systems">
 <meta name="twitter:description" content="Yoihenba Sougaijam — independent researcher and architect of sovereign AI systems. Public work, evidence, and contact. Built from a phone in Imphal.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f3">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0f13">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2a44'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' fill='%23d3a83c' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#101827">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101827'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' fill='%23d3a83c' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
 <title>Yoihenba Sougaijam — Sovereign AI Systems</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f6f3; --surface:#ffffff; --ink:#16181d; --muted:#5b5f6a;
-  --line:#ddd8cd; --gold:#9a7418; --gold-soft:#f3ead2; --navy:#1c2a44;
-  --chip:#efede7; --shadow:0 18px 44px rgba(22,24,29,.08);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d0f13; --surface:#15181f; --ink:#ece9e1; --muted:#a7abb6;
-    --line:#2a2e38; --gold:#d3a83c; --gold-soft:#2a2413; --navy:#b9c8e8;
-    --chip:#1d212b; --shadow:0 18px 44px rgba(0,0,0,.45);
-  }
+  color-scheme:dark;
+  --bg:#101827; --surface:#162136; --ink:#ece9e1; --muted:#a7abb6;
+  --line:#2a364d; --gold:#d3a83c; --gold-soft:#2a2413; --navy:#b9c8e8;
+  --chip:#1a2438; --shadow:0 18px 44px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -69,15 +62,16 @@ h1{font-size:clamp(42px,7.4vw,76px);letter-spacing:.01em;max-width:14ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{
   display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;
-  font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--ink);
+  font-weight:600;font-size:16px;text-decoration:none;border:1px solid #3a4763;
   transition:transform .15s ease, background .15s ease;
   max-width:100%;overflow-wrap:anywhere;text-align:center;
 }
 .proof>*{min-width:0}
 .proof .lbl{overflow-wrap:anywhere}
 .organ,.entry>div,.card{min-width:0}
-.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--gold);color:#101827;border-color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn:hover{transform:translateY(-1px)}
 .built{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted)}
 .built b{color:var(--gold);font-weight:500}
@@ -129,7 +123,7 @@ h2{font-size:clamp(30px,4.6vw,44px)}
   min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
   background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;
 }
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--gold);color:#101827;border-color:var(--gold)}
 
 /* timeline */
 .timeline{margin-top:14px;border-top:1px solid var(--line)}
