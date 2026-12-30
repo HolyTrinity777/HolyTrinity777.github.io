@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Yoihenba Sougaijam — independent researcher and architect of sovereign AI systems. Public work, evidence, and contact. Built from a phone in Imphal.">
+<link rel="canonical" href="https://holytrinity777.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yoihenba Sougaijam — Sovereign AI Systems">
+<meta property="og:description" content="Yoihenba Sougaijam — independent researcher and architect of sovereign AI systems. Public work, evidence, and contact. Built from a phone in Imphal.">
+<meta property="og:url" content="https://holytrinity777.github.io/">
+<meta property="og:image" content="https://holytrinity777.github.io/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yoihenba Sougaijam — Sovereign AI Systems">
+<meta name="twitter:description" content="Yoihenba Sougaijam — independent researcher and architect of sovereign AI systems. Public work, evidence, and contact. Built from a phone in Imphal.">
+<meta name="twitter:image" content="https://holytrinity777.github.io/og.svg">
+<meta name="theme-color" content="#101827">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101827'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' fill='%23d3a83c' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<title>Yoihenba Sougaijam — Sovereign AI Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Form is governed underneath; the surface stays plain.
+   Symbolic parameters derive from one law (3-5-7-777) and from
+   computed facts about the heaven over Imphal. Practical values
+   serve legibility and claim nothing. Content counts fixed by
+   truth are never bent to fit form. */
+:root{
+  color-scheme:dark;
+  --bg:#101827; --deep:#0a101d; --surface:#162136; --ink:#ece9e1;
+  --muted:#aeb6c6; --line:#2a364d; --gold:#d3a83c; --navy:#b9c8e8;
+  --chip:#1a2438; --shadow:0 21px 49px rgba(0,0,0,.45);
+  --u:7px; --s3:21px; --s5:35px; --s7:49px; --s10:70px;
+  --beat:.07s; --phase:.7s; --tempo:1; --lamp:.55; --light-x:83.333%;
+}
+html.rest-day{--tempo:1.4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(120% 60% at 50% 0%,#141f33 0%,var(--bg) 55%,#0c1220 100%);
+  font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+  font-size:17.5px;line-height:1.571;overflow-x:clip;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:inherit}
+.wrap{max-width:1050px;margin:0 auto;padding:0 var(--s3)}
+h1,h2,h3{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:1.143;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- threshold ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(90% 130% at var(--light-x) 42%,#1a2947 0%,var(--bg) 58%,#0b111e 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  animation:resolve calc(var(--phase)*var(--tempo)) ease-out both}
+@keyframes resolve{from{opacity:0}to{opacity:1}}
+.ring{position:absolute;width:700px;height:700px;pointer-events:none;border-radius:50%;
+  left:calc(var(--light-x) - 350px);bottom:-350px;border:1px solid var(--line);opacity:.65}
+.ring.r2{transform:scale(.714);border-color:rgba(211,168,60,.30);opacity:calc(.43 + var(--lamp)*.43)}
+.ring.r3{transform:scale(.429);border-color:rgba(185,200,232,.35);opacity:calc(.43 + var(--lamp)*.43)}
+.cloud{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cloud i{position:absolute;top:-16%;width:74%;height:82%;display:block;filter:blur(21px);opacity:.5}
+.cloud .cl{left:-20%;background:radial-gradient(58% 52% at 42% 38%,rgba(185,200,232,.20),transparent 70%),radial-gradient(46% 40% at 64% 62%,rgba(236,233,225,.10),transparent 72%);
+  animation:part-l calc(var(--phase)*3*var(--tempo)) ease-out both}
+.cloud .cr{right:-20%;background:radial-gradient(58% 52% at 58% 34%,rgba(185,200,232,.18),transparent 70%),radial-gradient(46% 42% at 36% 64%,rgba(211,168,60,.08),transparent 72%);
+  animation:part-r calc(var(--phase)*3*var(--tempo)) ease-out both}
+@keyframes part-l{from{transform:translateX(24%);opacity:.62}to{transform:none;opacity:.5}}
+@keyframes part-r{from{transform:translateX(-24%);opacity:.62}to{transform:none;opacity:.5}}
+.horizon{position:absolute;left:-10%;right:-10%;bottom:-49%;height:70%;pointer-events:none;
+  background:radial-gradient(50% 100% at var(--light-x) 100%,rgba(211,168,60,.20),transparent 70%);opacity:var(--lamp)}
+.frame{position:absolute;inset:14px;pointer-events:none;animation:resolve calc(var(--phase)*var(--tempo)) ease-out both}
+.frame i{position:absolute;display:block;background:var(--line)}
+.frame .fl{top:0;left:0;width:1px;height:100%}
+.frame .fr{top:0;right:0;width:1px;height:100%}
+.frame .ftl{top:0;left:0;height:1px;width:calc(var(--light-x) - var(--s5))}
+.frame .ftr{top:0;left:calc(var(--light-x) + var(--s5));height:1px;width:calc(100% - var(--light-x) - var(--s5))}
+.frame .crown{top:-3.5px;left:calc(var(--light-x) - 14px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:var(--gold);opacity:var(--lamp);box-shadow:0 0 14px 3.5px rgba(211,168,60,.55);
+  animation:ignite calc(var(--phase)*var(--tempo)) ease-out calc(var(--phase)*var(--tempo)) both}
+@keyframes ignite{from{opacity:0;box-shadow:0 0 0 0 transparent}to{opacity:var(--lamp);box-shadow:0 0 14px 3.5px rgba(211,168,60,.55)}}
+.threshold{position:absolute;left:14px;right:14px;bottom:14px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);
+  opacity:calc(.43 + var(--lamp)*.57);transform-origin:50% 50%;
+  animation:draw calc(var(--phase)*var(--tempo)) cubic-bezier(.22,.8,.3,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.threshold i{position:absolute;top:-3px;width:1px;height:7px;background:var(--gold)}
+.threshold .t1{left:0}.threshold .t2{left:50%}.threshold .t3{right:0}
+
+.hero-inner{position:relative;z-index:2;padding-top:var(--s7);padding-bottom:var(--s7)}
+.topnav{display:flex;justify-content:flex-end;gap:7px;margin:-14px -7px var(--s5) 0;flex-wrap:wrap}
+.topnav a{display:inline-flex;align-items:center;min-height:49px;padding:7px 14px;text-decoration:none;
+  font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.topnav a:hover{color:var(--gold)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
+h1{font-size:clamp(42px,7.4vw,77px);letter-spacing:.01em;max-width:14ch}
+.role{font-size:clamp(21px,2.8vw,28px);color:var(--navy);margin:14px 0 0;font-weight:600;line-height:1.35;max-width:40ch}
+.lede{max-width:63ch;color:var(--muted);margin:14px 0 0}
+.lede strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:var(--s5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:14px var(--s3);
+  border-radius:999px;font:inherit;font-weight:600;font-size:15.75px;text-decoration:none;
+  border:1px solid #3a4763;background:transparent;color:var(--ink);cursor:pointer;max-width:100%;
+  overflow-wrap:anywhere;text-align:center;transition:transform .14s ease,border-color .14s ease,color .14s ease}
+.btn.primary{background:var(--gold);color:#101827;border-color:var(--gold)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn:hover{transform:translateY(-1px)}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px var(--s5);margin-top:var(--s3)}
+.open-to,.built{margin:0;color:var(--muted);font-size:15.75px}
+.open-to b,.built b{color:var(--gold);font-weight:600}
+.built{font-family:"IBM Plex Mono",monospace;font-size:15.75px}
+.sky-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;margin-top:var(--s5)}
+.lamps{display:inline-flex;gap:7px;align-items:center}
+.lamps i{width:7px;height:7px;border-radius:50%;background:#33415c;display:block}
+.lamps i.lit{background:var(--gold);opacity:var(--lamp);box-shadow:0 0 10.5px 3.5px rgba(211,168,60,.5)}
+.sky-fact{font-family:"IBM Plex Mono",monospace;font-size:15.75px;line-height:1.5;color:var(--muted);margin:0;max-width:78ch}
+.sky-fact b{color:var(--ink);font-weight:500}
+.sky-fact .signs{color:var(--navy)}
+
+/* ---------- proof pillars ---------- */
+.proof{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(211,168,60,.45),rgba(42,54,77,.35))}
+.proof>a{position:relative;min-width:0;padding:var(--s7) var(--s3) var(--s5);text-decoration:none;
+  border-left:1px solid var(--line);text-align:center}
+.proof>:first-child{border-left:none}
+.proof>a::before{content:"";position:absolute;top:var(--s5);left:50%;width:var(--s5);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:calc(.43 + var(--lamp)*.57)}
+.proof>a::after{content:"";position:absolute;top:calc(var(--s5) - 3.5px);left:50%;width:7px;height:7px;margin-left:-3.5px;
+  border-radius:50%;background:var(--gold);opacity:var(--lamp);box-shadow:0 0 14px 3.5px rgba(211,168,60,.45)}
+.proof .num{font-family:"Marcellus",serif;font-size:clamp(35px,4.9vw,49px);line-height:1;letter-spacing:.02em;padding-top:14px}
+.proof .lbl{color:var(--muted);font-size:15.75px;margin:14px auto 0;line-height:1.43;max-width:28ch;overflow-wrap:anywhere}
+.proof a:hover .num{color:var(--gold)}
+@media(max-width:749px){
+  .proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .proof>a{padding:var(--s5) 14px}
+  .proof>a::before{top:var(--s3)}
+  .proof>a::after{top:calc(var(--s3) - 3.5px)}
+  .proof>:nth-child(n+3){border-top:1px solid var(--line)}
+  .proof>:nth-child(odd){border-left:none}
+  .proof::after{display:none}
+}
+
+/* ---------- descent ---------- */
+main{position:relative}
+main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(211,168,60,.34),rgba(42,54,77,.38) 14%,rgba(42,54,77,.38) 82%,rgba(211,168,60,.34))}
+@media(max-width:714px){main::before{left:42px}}
+section{position:relative;padding:var(--s10) 0 var(--s7);z-index:0}
+section>*{position:relative;z-index:2}
+section::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none}
+#system::before{background:linear-gradient(180deg,#0f1727,#0d1423)}
+#work::before{background:linear-gradient(180deg,#0d1423,#0a101d)}
+#principles::before{background:radial-gradient(70% 90% at 50% 0%,#0a0f1a,#060a12 70%,#05080f)}
+#contact::before{background:radial-gradient(90% 120% at var(--light-x) 100%,rgba(211,168,60,.13),transparent 55%),linear-gradient(180deg,#05080f,#0d1626 55%,#141f33)}
+.law-wait>*{opacity:.857;transform:translateY(7px)}
+.law-open>*{opacity:1;transform:none;transition:opacity calc(var(--phase)*var(--tempo)) ease-out,transform calc(var(--phase)*var(--tempo)) ease-out}
+.law-open>*:nth-child(2){transition-delay:calc(var(--beat)*3*var(--tempo))}
+.law-open>*:nth-child(3){transition-delay:calc(var(--beat)*6*var(--tempo))}
+.law-open>*:nth-child(n+4){transition-delay:calc(var(--beat)*9*var(--tempo))}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:7px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:14px}
+h2{font-size:clamp(28px,4.9vw,42px)}
+.sec-sub{color:var(--muted);max-width:63ch;margin:7px 0 var(--s5)}
+
+/* five surfaces */
+.system{position:relative;z-index:2;display:grid;gap:var(--s3)}
+.organ{position:relative;display:grid;grid-template-columns:91px minmax(0,1fr) minmax(0,220px);
+  gap:var(--s3);align-items:start;width:calc(500%/7);padding:var(--s5);
+  border:1px solid var(--line);text-decoration:none;
+  background:linear-gradient(180deg,rgba(22,33,54,.92),rgba(16,24,39,.92));
+  box-shadow:var(--shadow);transition:border-color .21s ease,background .21s ease}
+.organ::before{content:"";position:absolute;inset:7px;border:1px solid rgba(42,54,77,.65);pointer-events:none}
+.organ::after{content:"";position:absolute;top:-3.5px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:var(--gold);opacity:var(--lamp);box-shadow:0 0 14px 3.5px rgba(211,168,60,.45)}
+.organ:nth-child(1){margin-right:auto}
+.organ:nth-child(2){margin-left:auto}
+.organ:nth-child(3){margin-left:calc(100%/7)}
+.organ:nth-child(4){margin-left:auto;margin-right:calc(100%/7)}
+.organ:nth-child(5){margin-right:auto}
+.organ:hover{border-color:rgba(211,168,60,.55);background:linear-gradient(180deg,#1a2740,#121c2e)}
+.organ .fn{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);padding-top:7px}
+.organ h3{font-size:28px;margin:0 0 7px}
+.organ p{margin:0;color:var(--muted);font-size:15.75px}
+.organ .stat{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--ink);text-align:right;
+  border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}
+.core-note{position:relative;z-index:2;margin-top:var(--s5);color:var(--muted);font-size:15.75px;max-width:63ch}
+.core-note b{color:var(--ink)}
+@media(max-width:749px){
+  .organ{grid-template-columns:minmax(0,1fr);width:calc(100% - var(--s3));padding:var(--s5) var(--s3);gap:7px}
+  .organ:nth-child(odd){margin-left:0;margin-right:auto}
+  .organ:nth-child(even){margin-left:auto;margin-right:0}
+  .organ:nth-child(3){margin-left:10.5px}
+  .organ .stat{text-align:left}
+}
+
+/* labels + filters */
+.tag{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3.5px 10.5px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--muted);white-space:nowrap}
+.tag.doc{color:var(--gold);border-color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:var(--s3) 0 7px}
+.filters button{min-height:49px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  transition:background .14s ease,color .14s ease}
+.filters button[aria-pressed="true"]{background:var(--gold);color:#101827;border-color:var(--gold)}
+
+/* dated path */
+.timeline{position:relative;z-index:2;margin-top:var(--s5);padding:var(--s3) 0;--thread:100%;
+  background-image:radial-gradient(circle,rgba(211,168,60,.30) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(236,233,225,.18) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(185,200,232,.14) 1px,transparent 1.6px);
+  background-size:calc(100%/36) 70px,calc(100%/36) 105px,calc(100%/36) 147px;
+  background-position:0 0,calc(100%/72) 49px,calc(100%/54) 77px;
+  animation:drift calc(var(--phase)*70*var(--tempo)) linear infinite}
+@keyframes drift{
+  from{background-position:0 0,calc(100%/72) 49px,calc(100%/54) 77px}
+  to{background-position:calc(100%/36) 70px,calc(100%/24) 154px,calc(500%/108) 224px}}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(42,54,77,.8)}
+.timeline::after{content:"";position:absolute;top:0;left:50%;width:1px;height:var(--thread);
+  background:linear-gradient(180deg,rgba(211,168,60,.25),var(--gold));
+  opacity:calc(.43 + var(--lamp)*.57);box-shadow:0 0 10.5px rgba(211,168,60,.45)}
+.entry{position:relative;width:calc(50% - var(--s5));margin:0 0 var(--s7);padding:var(--s5);
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(22,33,54,.88),rgba(13,20,35,.88));box-shadow:var(--shadow)}
+.entry:last-child{margin-bottom:0}
+.entry[hidden]{display:none}
+.entry::before{content:"";position:absolute;top:var(--s5);width:7px;height:7px;border-radius:50%;
+  background:var(--gold);opacity:var(--lamp);box-shadow:0 0 14px 3.5px rgba(211,168,60,.5)}
+.entry[data-side="l"]{margin-right:auto}
+.entry[data-side="r"]{margin-left:auto}
+.entry[data-side="l"]::before{right:calc(var(--s5)*-1 - 3.5px)}
+.entry[data-side="r"]::before{left:calc(var(--s5)*-1 - 3.5px)}
+.entry .when{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--gold);letter-spacing:.06em}
+.entry .tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.entry h3{font-size:21px}
+.entry p{margin:14px 0 0;color:var(--muted);font-size:15.75px}
+.entry p b{color:var(--ink);font-weight:600}
+.entry .go{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:7px}
+.go a{display:inline-flex;align-items:center;min-height:49px;padding:7px 14px;border:1px solid var(--line);
+  border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;background:var(--surface);white-space:nowrap;
+  transition:border-color .14s ease,color .14s ease}
+.go a:hover{border-color:var(--gold);color:var(--gold)}
+.recency{position:relative;z-index:2;margin:var(--s7) 0 0;color:var(--muted);font-size:15.75px;max-width:63ch}
+.recency b{color:var(--ink)}
+@media(max-width:714px){
+  .timeline::before,.timeline::after{left:var(--s3)}
+  .entry{width:auto;margin-left:var(--s7)!important;margin-right:0!important;padding:var(--s5) var(--s3)}
+  .entry::before{left:-31.5px!important;right:auto!important}
+}
+@media (prefers-reduced-motion:reduce){.timeline::after{height:100%}}
+
+/* veil */
+#principles{padding:98px 0}
+#principles .sec-sub{margin-bottom:var(--s7)}
+.cols{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s10)}
+.cols::before{content:"";position:absolute;top:-35px;bottom:-35px;left:50%;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(211,168,60,.5) 18%,rgba(211,168,60,.5) 82%,transparent);
+  opacity:calc(.43 + var(--lamp)*.57)}
+.cols::after{content:"";position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+  background:var(--gold);opacity:var(--lamp);box-shadow:0 0 14px 3.5px rgba(211,168,60,.45)}
+.card{position:relative;min-width:0}
+.card h3{font-size:21px;margin-bottom:var(--s3)}
+.card p{color:var(--muted);margin:0 0 14px;font-size:15.75px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:var(--s3);color:var(--muted);font-size:15.75px}
+.card li{margin:14px 0}
+.card li b{color:var(--ink)}
+.cloud-breath{position:absolute;top:-49px;left:0;width:100%;height:245px;pointer-events:none;filter:blur(21px);opacity:.55;
+  background:radial-gradient(50% 60% at 38% 30%,rgba(185,200,232,.14),transparent 70%),
+    radial-gradient(44% 54% at 64% 36%,rgba(236,233,225,.08),transparent 72%)}
+@media(max-width:749px){
+  .cols{grid-template-columns:1fr;gap:var(--s7)}
+  .cols::before,.cols::after{left:var(--s3)}
+  .card{padding-left:var(--s7)}
+}
+
+/* closing gate */
+.contact{padding:98px var(--s7)}
+.contact .sec-head,.contact .sec-sub,.contact .reply,.contact .contact-grid,.contact .copy-note{position:relative;z-index:2}
+.contact h2{max-width:21ch}
+.contact .sec-sub{margin-bottom:var(--s3)}
+.reply{margin:0 0 var(--s3);color:var(--muted);font-size:15.75px}
+.contact-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.copy-note{font-size:14px;color:var(--muted);min-height:var(--s3);margin-top:14px}
+.closing{position:absolute;inset:14px;pointer-events:none;z-index:1}
+.closing i{position:absolute;display:block;background:var(--line)}
+.closing .ctl{top:0;left:0;height:1px;width:calc(50% - var(--s5))}
+.closing .ctr{top:0;right:0;height:1px;width:calc(50% - var(--s5))}
+.closing .cl{top:0;left:0;width:1px;height:100%}
+.closing .cr{top:0;right:0;width:1px;height:100%}
+.closing .cpoint{top:-3.5px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:var(--gold);opacity:var(--lamp);box-shadow:0 0 14px 3.5px rgba(211,168,60,.55)}
+.closing .cthresh{left:0;right:0;bottom:0;height:1px;transform-origin:50% 50%;
+  background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);
+  opacity:calc(.43 + var(--lamp)*.57)}
+.contact.law-wait .cthresh{transform:scaleX(0)}
+.contact.law-wait .cpoint{opacity:0}
+.contact.law-open .cthresh{transform:scaleX(1);transition:transform calc(var(--phase)*var(--tempo)) cubic-bezier(.22,.8,.3,1)}
+.contact.law-open .cpoint{opacity:var(--lamp);transition:opacity calc(var(--phase)*var(--tempo)) ease-out calc(var(--phase)*var(--tempo))}
+@media(max-width:644px){.contact{padding:70px var(--s5)}}
+
+footer{position:relative;border-top:1px solid rgba(211,168,60,.35);
+  background:linear-gradient(180deg,#101827,#0b111e);padding:var(--s5) 0 var(--s7);
+  color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:7px var(--s5);justify-content:space-between;align-items:baseline}
+footer .glory{font-family:"Marcellus",serif;font-size:17.5px;color:var(--gold)}
+
+.sticky-contact{display:none}
+@media(max-width:714px){
+  .hero-inner{padding-top:var(--s3);padding-bottom:var(--s5)}
+  .topnav{margin-bottom:7px}
+  .eyebrow{font-size:12.5px;letter-spacing:.1em;margin-bottom:14px}
+  h1{font-size:40px}
+  .role{font-size:20px;margin-top:10px}
+  .lede{font-size:16px;margin-top:10px;line-height:1.5}
+  .hero-cta{margin-top:var(--s3);gap:10px}
+  .meta-row{margin-top:14px;gap:4px var(--s5)}
+  .sky-line{margin-top:var(--s3)}
+  .sticky-contact{display:flex;align-items:center;justify-content:center;position:fixed;
+    left:var(--s3);right:var(--s3);z-index:20;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    min-height:49px;padding:14px var(--s3);border-radius:999px;background:var(--gold);color:#101827;
+    border:1px solid var(--gold);font-weight:700;font-size:15.75px;text-decoration:none;box-shadow:var(--shadow);
+    transform:translateY(calc(100% + var(--s7)));transition:transform .21s ease}
+  body.show-sticky .sticky-contact{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="ring" aria-hidden="true"></div>
+  <div class="ring r2" aria-hidden="true"></div>
+  <div class="ring r3" aria-hidden="true"></div>
+  <div class="cloud" aria-hidden="true"><i class="cl"></i><i class="cr"></i></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true">
+    <i class="ftl"></i><i class="ftr"></i><i class="fl"></i><i class="fr"></i><i class="crown"></i>
+  </div>
+  <div class="threshold" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+  <div class="wrap hero-inner">
+    <nav class="topnav" aria-label="Page">
+      <a href="#system">System</a><a href="#work">Work</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="eyebrow">NYTHERION · Imphal, Manipur, India</p>
+    <h1>Yoihenba Sougaijam</h1>
+    <p class="role">Founder &amp; Solo Architect of NYTHERION — my architecture practice for sovereign AI systems. Servant of The Living God.</p>
+    <p class="lede">Independent researcher and architect. I build <strong>one sovereign system</strong> — memory, gate, swarm, and survival as organs of a single body — and publish the evidence for anyone to check: logs, hashes, verification, live measurement. What is public is labelled exactly as it stands.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#contact">Contact / investment enquiry</a>
+      <a class="btn ghost" href="#work">See the public work</a>
+    </div>
+    <div class="meta-row">
+      <p class="open-to"><b>Open to</b> investment and collaboration enquiries about the public work.</p>
+      <p class="built">Built from a <b>phone</b> — no PC, no institute, no team.</p>
+    </div>
+    <div class="sky-line">
+      <span class="lamps" id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <p class="sky-fact" id="sky-fact">Imphal — the lights <span class="signs">“for signs and for seasons”</span> (Genesis 1:14), under the Heavenly Father who made them.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="proof" aria-label="Headline proof numbers">
+    <a href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">
+      <div class="num">903/903</div>
+      <div class="lbl">Chaos tests passed — Sovereign Runtime v0.2, May 2026, live execution; logs in the repository</div>
+    </a>
+    <a href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">
+      <div class="num">210/210</div>
+      <div class="lbl">Live API tests passed — same v0.2 deployment, May 2026, CI-verified</div>
+    </a>
+    <a href="https://github.com/HolyTrinity777/PrimeMover-Evidence-v0.5.0">
+      <div class="num">10/10</div>
+      <div class="lbl">PrimeMover governance gate — <span class="mono">verify.py</span> ALL PASS, July 2026</div>
+    </a>
+    <a href="https://zenodo.org/records/19642164">
+      <div class="num">DOI</div>
+      <div class="lbl">Zenodo paper published April 2026, solo &amp; independent — 10.5281/zenodo.19642164</div>
+    </a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="system" aria-labelledby="system-h">
+    <div class="sec-head"><span class="no">01</span><h2 id="system-h">One system, five public surfaces</h2></div>
+    <p class="sec-sub">Not separate startups. PrimeMover, GAIA, and Sovereign Runtime are three views of one private core — gate, swarm, survival. b-yoihen is its memory. Mythos is a domain arm. Each surface below links to its public evidence.</p>
+
+    <div class="system">
+      <a class="organ" href="https://github.com/HolyTrinity777/b-yoihen">
+        <div class="fn">Memory</div>
+        <div><h3>b-yoihen</h3>
+        <p>Brain-memory diary and host. The diary is the host; a <span class="mono">.gguf</span> model is only the mouth inside it. Your memory stays on your machine, offline, under your control.</p></div>
+        <div class="stat">Executed live on iPhone, offline</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/PrimeMover-Evidence-v0.5.0">
+        <div class="fn">Gate</div>
+        <div><h3>PrimeMover</h3>
+        <p>Governance runtime: Policy → Context → Validation → Plan → Audit → Execute. Allow, require approval, or deny — nothing acts ungoverned.</p></div>
+        <div class="stat">verify.py — 10/10 PASS</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/GAIA-public-evidence-package">
+        <div class="fn">Swarm</div>
+        <div><h3>GAIA</h3>
+        <p>Bounded multi-agent coordination: shared <span class="mono">global_state</span>, <span class="mono">state_hash</span> anchor, traceable messages, controlled mutation. Silence is a valid output.</p></div>
+        <div class="stat">15 SHA-256 checksums, CI-verified</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">
+        <div class="fn">Survival</div>
+        <div><h3>Sovereign Runtime</h3>
+        <p>Resilience under adversarial and degraded conditions, fail-closed by design, with audit integrity and safe degradation.</p></div>
+        <div class="stat">903/903 chaos · 210/210 live API</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/Mythos_7777">
+        <div class="fn">Domain arm</div>
+        <div><h3>Mythos_7777</h3>
+        <p>Mythos-Zero structural simulation, two engines by design: a Paris/S-N/Miner asset layer and an Aeon instrument layer. Originally live measured, currently suspended; runnable MIT code.</p></div>
+        <div class="stat">Suspended — code + tests + CI</div>
+      </a>
+    </div>
+    <p class="core-note">Public evidence shows observable behaviour, logs, hashes, and verification — <b>inspect any surface above</b> and check it yourself.</p>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head"><span class="no">02</span><h2 id="work-h">The public work, dated</h2></div>
+    <p class="sec-sub">Everything already shown in public — on GitHub, X, LinkedIn, and Zenodo — in the order it was built. Every item is labelled for what it is, so nothing here asks to be taken on trust.</p>
+
+    <div class="filters" role="group" aria-label="Filter the work">
+      <button type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button type="button" data-filter="doc" aria-pressed="false">Documented evidence</button>
+      <button type="button" data-filter="posted" aria-pressed="false">Posted proof &amp; models</button>
+      <button type="button" data-filter="research" aria-pressed="false">Research &amp; writing</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+
+      <article class="entry" data-kind="doc research">
+        <div class="when">18 Apr 2026</div>
+        <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Separate domain</span></div>
+        <h3>Protophenomenal Sovereign Field — Zenodo paper</h3>
+        <p>Solo, independent, no institute. <i>Deployable Emergence Cycles in Goal-Free Multi-Agent Systems</i>: seven independent actors, shared atomic state, no reward functions or central control, producing a repeatable stasis → variance → emergence → reset cycle. Live measured on a Kubernetes deployment. A separate domain from the system above — its measurement is its own.</p>
+        <div class="go"><a href="https://doi.org/10.5281/zenodo.19642164">Read the paper ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">9 May 2026</div>
+        <div class="tags"><span class="tag">Posted proof</span><span class="tag">Demonstrated</span></div>
+        <h3>GGIE — Global Governance Intelligence Engine</h3>
+        <p>v3.0 shipped live from Imphal, phone only: <b>27 endpoints, 10 domains</b> covering digital ID, CBDC, and blockchain governance. Digital ID demonstrated across <b>5 sovereign nations in one live batch call</b> (IND, GBR, USA, CHE, BRA — 200 OK, posted 11 May 2026), scaling to <b>100+ jurisdictions ready</b>. Shown publicly as it was built; the demonstration stands as posted.</p>
+        <div class="go"><a href="https://x.com/yoihenba_s7/status/2053800536844157303">Proof post on X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">13 May 2026</div>
+        <div class="tags"><span class="tag">Posted proof</span></div>
+        <h3>LIVING CI</h3>
+        <p>Offline, self-healing continuous integration running on an iPhone — zero dependency. The build pipeline itself, sovereign and pocket-sized.</p>
+        <div class="go"><a href="https://x.com/yoihenba_s7/status/2054556159068262593">Proof post on X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">15 May 2026</div>
+        <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Suspended</span></div>
+        <h3>Mythos-Zero / Mythos_7777</h3>
+        <p>Structural simulation API, <b>two engines by design</b> and never merged: Paris/S-N/Miner asset layer plus Aeon instrument layer, with remaining-life distribution and safety-margin curve. Originally live measured; <b>currently suspended</b> — verification today is the runnable MIT code, its tests, and CI. No currently-live claim is made.</p>
+        <div class="go"><a href="https://github.com/HolyTrinity777/Mythos_7777">Repository ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">17–26 May 2026</div>
+        <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Live measured</span></div>
+        <h3>Sovereign Runtime v0.1 → v0.2</h3>
+        <p>The survival organ, measured in live execution deployment: v0.1 at 581/581, then v0.2 at <b>903/903 chaos tests</b> (including API datasets) and <b>210/210 live API tests</b>, all 8 CI jobs green. Seven roles, fail-closed, audit integrity, recovery consistency. The v0.1 package is retained unchanged as the earlier record.</p>
+        <div class="go"><a href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">Evidence ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">20 May 2026</div>
+        <div class="tags"><span class="tag">Posted proof</span><span class="tag">Closed</span></div>
+        <h3>Recursive self-modifying system — proof of existence</h3>
+        <p>Posted publicly as proof only, with its 852-rewrite snapshot, exactly as framed at the time: <b>proof of existence, and closed</b>. It is not offered, not running, and not part of any enquiry.</p>
+        <div class="go"><a href="https://x.com/yoihenba_s7/status/2056892966220996614">Proof post on X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">1 Jun 2026</div>
+        <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Live measured</span></div>
+        <h3>GAIA — governed swarm</h3>
+        <p>Bounded multi-agent coordination with shared global state, a state-hash anchor, traceable messages, and controlled mutation. Live API endpoint logs and screenshots in the repository; 15 public files under SHA-256 checksum, verified in CI.</p>
+        <div class="go"><a href="https://github.com/HolyTrinity777/GAIA-public-evidence-package">Evidence ↗</a><a href="https://x.com/yoihenba_s7/status/2061311773001879595">Proof post on X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">7 Jun 2026</div>
+        <div class="tags"><span class="tag">Model</span><span class="tag">Posted proof</span></div>
+        <h3>Starlink direct-to-cell — mathematical model</h3>
+        <p>A mathematical model of direct-to-cell satellite service, published as a model: the equations and their consequences, labelled as modelling rather than measurement.</p>
+        <div class="go"><a href="https://x.com/yoihenba_s7/status/2063709383583011204">Proof post on X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">6 Jul 2026</div>
+        <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Live measured</span></div>
+        <h3>PrimeMover v0.5.0 — the governance gate</h3>
+        <p>Policy → Context → Validation → Plan → Audit → Execute, with allow / require-approval / deny scenarios. <span class="mono">python3 verify.py</span> passes <b>10/10, ALL PASS</b>.</p>
+        <div class="go"><a href="https://github.com/HolyTrinity777/PrimeMover-Evidence-v0.5.0">Evidence ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">2026</div>
+        <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Vision labelled</span></div>
+        <h3>b-yoihen — the memory organ</h3>
+        <p>Brain-memory diary as host, model as mouth: personal data sovereignty with memory on your own machine, offline. Executed live on iPhone in a-Shell, offline, without a GPU, in Imphal. The <b>Alive DVD</b> direction — persistent brain-memory under a governed observe → propose → authorize → act → evaluate path — is named as vision, and labelled vision.</p>
+        <div class="go"><a href="https://github.com/HolyTrinity777/b-yoihen">Repository ↗</a></div>
+      </article>
+
+    </div>
+    <p class="recency"><b>The work continues.</b> This record is dated as each piece was shown in public; new public evidence is added here as it is released.</p>
+  </section>
+
+  <section id="principles" aria-labelledby="principles-h">
+    <div class="sec-head"><span class="no">03</span><h2 id="principles-h">How to read this page</h2></div>
+    <p class="sec-sub">Claims discipline is part of the work. The same rules that govern the system govern how it is presented.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Evidence, labelled</h3>
+        <ul>
+          <li><b>Documented evidence</b> — repositories with logs, hashes, and verification you can run yourself.</li>
+          <li><b>Posted proof</b> — shown publicly on X / LinkedIn as built; post claims stay post claims.</li>
+          <li><b>Model / Vision</b> — mathematics or direction, named as such, never dressed as measurement.</li>
+          <li><b>Suspended / Closed</b> — stated plainly. Nothing suspended is claimed live; nothing closed is offered.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Boundaries that hold</h3>
+        <p>The documented systems — b-yoihen, PrimeMover, GAIA, and Sovereign Runtime — are live measured. Mythos_7777 was previously live measured and is currently suspended. The remaining entries stand exactly as labelled: posted proof, model, vision, or closed. Separate domains are kept separate: the Zenodo paper's measurement is its own, and no numbers travel between works.</p>
+        <p>The private core is not disclosed — not here, not in the repositories, not in an enquiry. What an investor or collaborator can inspect is the public evidence; what stays private, stays private.</p>
+      </div>
+    </div>
+    <div class="cloud-breath" aria-hidden="true"></div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="closing" aria-hidden="true">
+      <i class="ctl"></i><i class="ctr"></i><i class="cl"></i><i class="cr"></i><i class="cpoint"></i><i class="cthresh"></i>
+    </div>
+    <div class="sec-head"><span class="no">04</span><h2 id="contact-h">Contact &amp; investment enquiry</h2></div>
+    <p class="sec-sub">For collaboration, investment, or questions about the public work — write directly. State who you are and what you are asking.</p>
+    <p class="reply">I read every serious enquiry myself.</p>
+    <div class="contact-grid">
+      <a class="btn primary" href="mailto:kaiven2342025@proton.me?subject=Enquiry%20—%20public%20work">kaiven2342025@proton.me</a>
+      <button class="btn ghost" type="button" id="copy-email">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/yoihenba-sougaijam-bb7120421">LinkedIn — Yoihenba Sougaijam</a>
+      <a class="btn ghost" href="https://github.com/HolyTrinity777">GitHub — HolyTrinity777</a>
+      <a class="btn ghost" href="https://x.com/yoihenba_s7">X — @yoihenba_s7</a>
+      <a class="btn ghost" href="https://zenodo.org/records/19642164">Zenodo paper</a>
+    </div>
+    <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<a class="sticky-contact" href="#contact">Contact / investment enquiry</a>
+
+<footer>
+  <div class="wrap">
+    <span>Yoihenba Sougaijam · NYTHERION · Imphal, Manipur, India — built from a phone.</span>
+    <span>Last updated 30 December 2026.</span>
+    <span class="glory">Soli Deo Gloria.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* One law governs form underneath: 3 phases, 5 gates by real
+     solar declination, 7 lamps (Sunday first, Saturday seventh
+     and resting, day turning at computed Imphal sunset), 777
+     date-seeded stars in seven brightness classes, same sky for
+     every visitor this Imphal day. Facts are computed and stated
+     small; nothing is predicted and nothing is personalised. */
+  var LAW = { three:3, five:5, seven:7, seed777:777 };
+  try {
+    var LAT = 24.8074, LON = 93.9384, TZ = 5.5;
+    var now = new Date();
+    var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',
+      year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
+    var P = {}; parts.forEach(function(p){ P[p.type] = parseInt(p.value,10); });
+    var istMinutes = P.hour*60 + P.minute;
+    var dayOfYear = Math.floor((Date.UTC(P.year,P.month-1,P.day) - Date.UTC(P.year,0,0))/86400000);
+
+    function sunTime(isRise){
+      var lngHour = LON/15;
+      var t = dayOfYear + ((isRise?6:18) - lngHour)/24;
+      var M = 0.9856*t - 3.289;
+      var L = (M + 1.916*Math.sin(M*Math.PI/180) + 0.020*Math.sin(2*M*Math.PI/180) + 282.634) % 360;
+      var RA = Math.atan(0.91764*Math.tan(L*Math.PI/180))*180/Math.PI;
+      RA = ((RA%360)+360)%360;
+      RA += Math.floor(L/90)*90 - Math.floor(RA/90)*90;
+      RA /= 15;
+      var sinDec = 0.39782*Math.sin(L*Math.PI/180);
+      var cosDec = Math.cos(Math.asin(sinDec));
+      var cosH = (Math.cos(90.833*Math.PI/180) - sinDec*Math.sin(LAT*Math.PI/180)) /
+                 (cosDec*Math.cos(LAT*Math.PI/180));
+      var H = isRise ? 360 - Math.acos(cosH)*180/Math.PI : Math.acos(cosH)*180/Math.PI;
+      H /= 15;
+      var T = H + RA - 0.06571*t - 6.622;
+      return (((T - lngHour + TZ)%24)+24)%24*60;
+    }
+    var sunrise = sunTime(true), sunset = sunTime(false);
+
+    var daysInYear = ((P.year%4===0 && P.year%100!==0) || P.year%400===0) ? 366 : 365;
+    var gamma = 2*Math.PI/daysInYear*(dayOfYear - 1 + (P.hour-12)/24);
+    var decl = 0.006918 - 0.399912*Math.cos(gamma) + 0.070257*Math.sin(gamma)
+      - 0.006758*Math.cos(2*gamma) + 0.000907*Math.sin(2*gamma)
+      - 0.002697*Math.cos(3*gamma) + 0.00148*Math.sin(3*gamma);
+    var eqTime = 229.18*(0.000075 + 0.001868*Math.cos(gamma) - 0.032077*Math.sin(gamma)
+      - 0.014615*Math.cos(2*gamma) - 0.040849*Math.sin(2*gamma));
+    var solarMinutes = istMinutes + eqTime + 4*LON - 60*TZ;
+    var hourAngle = (solarMinutes/4 - 180)*Math.PI/180;
+    var latRad = LAT*Math.PI/180;
+    var altitude = Math.asin(Math.sin(latRad)*Math.sin(decl) +
+      Math.cos(latRad)*Math.cos(decl)*Math.cos(hourAngle))*180/Math.PI;
+    var declDeg = decl*180/Math.PI;
+
+    var afterSunset = istMinutes >= sunset;
+    var eff = new Date(Date.UTC(P.year,P.month-1,P.day + (afterSunset?1:0)));
+    var dateKey = eff.getUTCFullYear() + '-' + ('0'+(eff.getUTCMonth()+1)).slice(-2) +
+      '-' + ('0'+eff.getUTCDate()).slice(-2);
+    var dayOfSeven = eff.getUTCDay() + 1;
+    var restDay = dayOfSeven === LAW.seven;
+    if (restDay) document.documentElement.className += ' rest-day';
+    var lampEls = document.querySelectorAll('#lamps i');
+    if (lampEls[dayOfSeven-1]) lampEls[dayOfSeven-1].className = 'lit';
+
+    var lampLevel = Math.floor(altitude/LAW.seven) + 2;
+    if (lampLevel < 1) lampLevel = 1;
+    if (lampLevel > LAW.seven) lampLevel = LAW.seven;
+    var lamp = (LAW.three + lampLevel)/(LAW.three + LAW.seven);
+    if (restDay) lamp = lamp*LAW.five/LAW.seven;
+    document.documentElement.style.setProperty('--lamp', lamp.toFixed(3));
+
+    var TILT = 23.44;
+    var gate = Math.floor((declDeg + TILT)/(2*TILT/LAW.five)) + 1;
+    if (gate < 1) gate = 1;
+    if (gate > LAW.five) gate = LAW.five;
+    document.documentElement.style.setProperty('--light-x', (gate/(LAW.five+1)*100).toFixed(3) + '%');
+
+    var SYN = 29.530588853;
+    var age = ((now.getTime() - Date.UTC(2000,0,6,18,14))/86400000) % SYN;
+    if (age < 0) age += SYN;
+    var illumFrac = (1 - Math.cos(2*Math.PI*age/SYN))/2;
+    var illum = Math.round(illumFrac*100);
+    var waxing = age < SYN/2;
+    var S16 = SYN/16;
+    var phase = age < S16 ? 'new' : age < 3*S16 ? 'waxing crescent' :
+      age < 5*S16 ? 'first quarter' : age < 7*S16 ? 'waxing gibbous' :
+      age < 9*S16 ? 'full' : age < 11*S16 ? 'waning gibbous' :
+      age < 13*S16 ? 'last quarter' : age < 15*S16 ? 'waning crescent' : 'new';
+
+    var dJ = now.getTime()/86400000 - 10957.5;
+    var mL = (218.316 + 13.176396*dJ) % 360;
+    var mM = (134.963 + 13.064993*dJ)*Math.PI/180;
+    var mF = (93.272 + 13.22935*dJ)*Math.PI/180;
+    var mLon = (mL + 6.289*Math.sin(mM))*Math.PI/180;
+    var mLat = 5.128*Math.sin(mF)*Math.PI/180;
+    var eps = 23.439*Math.PI/180;
+    var mRA = Math.atan2(Math.sin(mLon)*Math.cos(eps) - Math.tan(mLat)*Math.sin(eps), Math.cos(mLon));
+    var mDec = Math.asin(Math.sin(mLat)*Math.cos(eps) + Math.cos(mLat)*Math.sin(eps)*Math.sin(mLon));
+    var gmst = (280.46061837 + 360.98564736629*dJ) % 360;
+    var mHA = ((gmst + LON)*Math.PI/180) - mRA;
+    var moonAlt = Math.asin(Math.sin(latRad)*Math.sin(mDec) +
+      Math.cos(latRad)*Math.cos(mDec)*Math.cos(mHA))*180/Math.PI;
+    var moonAz = Math.atan2(Math.sin(mHA),
+      Math.cos(mHA)*Math.sin(latRad) - Math.tan(mDec)*Math.cos(latRad))*180/Math.PI + 180;
+    var moonUp = moonAlt > 0;
+
+    function fmt(mins){
+      var h = Math.floor(mins/60), m = Math.round(mins%60);
+      if (m === 60){ m = 0; h = (h+1)%24; }
+      var ap = h >= 12 ? 'PM' : 'AM';
+      var h12 = h%12 === 0 ? 12 : h%12;
+      return h12 + ':' + ('0'+m).slice(-2) + ' ' + ap;
+    }
+    var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dayName = dayNames[eff.getUTCDay()] + ' ' + eff.getUTCDate() + ' ' + monthNames[eff.getUTCMonth()];
+    document.getElementById('sky-fact').innerHTML =
+      '<b>Imphal sky, ' + dayName + '</b> — Sunrise ' + fmt(sunrise) + ' IST · Sunset ' +
+      fmt(sunset) + ' IST · Moon ' + illum + '% ' + phase +
+      (moonUp ? ', up over Imphal' : ', below the horizon') +
+      '. The lights <span class="signs">“for signs and for seasons”</span> ' +
+      '(Genesis 1:14), under the Heavenly Father who made them.';
+
+    var canvas = document.getElementById('sky');
+    function drawSky(){
+      var hero = canvas.parentElement;
+      var w = hero.clientWidth, h = hero.clientHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w*dpr; canvas.height = h*dpr;
+      var ctx = canvas.getContext('2d');
+      ctx.scale(dpr,dpr);
+      var hash = 0x811c9dc5;
+      for (var i=0;i<dateKey.length;i++){
+        hash ^= dateKey.charCodeAt(i);
+        hash = Math.imul(hash,0x01000193) >>> 0;
+      }
+      var a = (hash ^ Math.imul(LAW.seed777,0x01000193)) >>> 0;
+      function rand(){
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        var t = Math.imul(a ^ a>>>15, 1|a);
+        t = t + Math.imul(t ^ t>>>7, 61|t) ^ t;
+        return ((t ^ t>>>14)>>>0)/4294967296;
+      }
+      var starLight = Math.max(0, Math.min(1, -altitude/6));
+      starLight = 1/70 + starLight*(1 - 1/70);
+      if (restDay) starLight = starLight*LAW.five/LAW.seven;
+      for (var s=0;s<LAW.seed777;s++){
+        var x = rand()*w, y = rand()*h;
+        var cls = 1 + Math.floor(LAW.seven*Math.pow(rand(), LAW.seven/LAW.three));
+        if (cls > LAW.seven) cls = LAW.seven;
+        var alpha = Math.pow((LAW.three+cls)/(LAW.three+LAW.seven),2)*starLight;
+        ctx.beginPath();
+        ctx.arc(x,y,cls/4,0,6.2832);
+        ctx.fillStyle = rand() < 1/LAW.seven
+          ? 'rgba(211,168,60,' + alpha.toFixed(3) + ')'
+          : 'rgba(236,233,225,' + alpha.toFixed(3) + ')';
+        ctx.fill();
+      }
+      for (var g=1;g<=LAW.five;g++){
+        var gx = g/(LAW.five+1)*w;
+        var active = g === gate;
+        ctx.beginPath();
+        ctx.moveTo(gx,14);
+        ctx.lineTo(gx,14 + (active?14:7));
+        ctx.strokeStyle = active ? 'rgba(211,168,60,' + lamp.toFixed(3) + ')' : 'rgba(42,54,77,.9)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      if (moonUp){
+        var mr = 14;
+        var mxFrac = (moonAz - 90)/180;
+        if (mxFrac < 1/14) mxFrac = 1/14;
+        if (mxFrac > 13/14) mxFrac = 13/14;
+        var mx = mxFrac*w;
+        var my = h*(6/7 - Math.min(moonAlt,70)/70*5/7);
+        if (my < mr*2) my = mr*2;
+        var litAlpha = (LAW.three + LAW.seven*illumFrac)/(LAW.three + LAW.seven);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(mx,my,mr,0,6.2832); ctx.clip();
+        ctx.fillStyle = 'rgba(16,24,39,.55)';
+        ctx.fillRect(mx-mr,my-mr,mr*2,mr*2);
+        ctx.fillStyle = 'rgba(236,233,225,' + litAlpha.toFixed(3) + ')';
+        if (waxing) ctx.fillRect(mx,my-mr,mr,mr*2);
+        else ctx.fillRect(mx-mr,my-mr,mr,mr*2);
+        var termRx = Math.abs(Math.cos(2*Math.PI*age/SYN))*mr;
+        ctx.beginPath();
+        ctx.ellipse(mx,my,termRx,mr,0,0,6.2832);
+        ctx.fillStyle = ((waxing && illumFrac > .5) || (!waxing && illumFrac < .5))
+          ? 'rgba(236,233,225,' + litAlpha.toFixed(3) + ')'
+          : 'rgba(16,24,39,.55)';
+        ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(mx,my,mr,0,6.2832);
+        ctx.strokeStyle = 'rgba(211,168,60,' + (lamp*LAW.three/LAW.seven).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+    drawSky();
+    var resizeTimer;
+    window.addEventListener('resize',function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawSky,210);
+    });
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && 'IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting){ en.target.className += ' law-open'; io.unobserve(en.target); }
+        });
+      },{rootMargin:'0px 0px -7% 0px'});
+      document.querySelectorAll('main section').forEach(function(sec){
+        sec.className += ' law-wait'; io.observe(sec);
+      });
+    }
+  } catch(e){ /* static fallback stands complete */ }
+
+  var timeline = document.getElementById('timeline');
+  function layStations(){
+    var n = 0;
+    document.querySelectorAll('#timeline .entry').forEach(function(e){
+      if (!e.hidden){ e.setAttribute('data-side', n%2===0 ? 'l' : 'r'); n++; }
+    });
+  }
+  layStations();
+
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (timeline && !reducedMotion){
+    var ticking = false;
+    function drawThread(){
+      ticking = false;
+      var r = timeline.getBoundingClientRect();
+      var done = (window.innerHeight*LAW.five/LAW.seven - r.top)/Math.max(r.height,1);
+      if (done < 0) done = 0;
+      if (done > 1) done = 1;
+      timeline.style.setProperty('--thread',(done*100).toFixed(2) + '%');
+    }
+    window.addEventListener('scroll',function(){
+      if (!ticking){ ticking = true; requestAnimationFrame(drawThread); }
+    },{passive:true});
+    window.addEventListener('resize',drawThread);
+    drawThread();
+  }
+
+  var buttons = document.querySelectorAll('.filters button');
+  var entries = document.querySelectorAll('#timeline .entry');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      entries.forEach(function(e){
+        var kinds = (e.getAttribute('data-kind') || '').split(' ');
+        e.hidden = !(f === 'all' || kinds.indexOf(f) !== -1);
+      });
+      layStations();
+    });
+  });
+
+  var copyBtn = document.getElementById('copy-email');
+  var note = document.getElementById('copy-note');
+  copyBtn.addEventListener('click',function(){
+    var email = 'kaiven2342025@proton.me';
+    function done(){ note.textContent = 'Copied: ' + email; }
+    function fail(){ note.textContent = 'Copy failed — the address is ' + email; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done,fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  var heroEl = document.querySelector('.hero');
+  var contactEl = document.getElementById('contact');
+  if (heroEl && contactEl && 'IntersectionObserver' in window){
+    var heroSeen = true, contactSeen = false;
+    function stickyState(){
+      document.body.classList.toggle('show-sticky', !heroSeen && !contactSeen);
+    }
+    new IntersectionObserver(function(en){ heroSeen = en[0].isIntersecting; stickyState(); }).observe(heroEl);
+    new IntersectionObserver(function(en){ contactSeen = en[0].isIntersecting; stickyState(); }).observe(contactEl);
+  }
+})();
+</script>
+</body>
+</html>
