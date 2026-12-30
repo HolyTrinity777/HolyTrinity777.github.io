@@ -91,6 +91,7 @@ body{
   font-family:"Public Sans",system-ui,-apple-system,sans-serif;
   font-size:var(--t-body); line-height:calc(11/7);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:clip;
 }
 a{color:inherit}
 .wrap{max-width:calc(var(--u)*150);margin:0 auto;padding:0 var(--s3)}
@@ -180,18 +181,43 @@ h1{font-size:clamp(var(--t-6),7.4vw,var(--t-11));letter-spacing:.01em;max-width:
 .built{margin-top:calc(var(--u)*4);font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*2);color:var(--muted)}
 .built b{color:var(--gold);font-weight:500}
 
-/* ---------- proof strip ---------- */
-.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.proof>a{padding:calc(var(--u)*4) var(--s3);text-decoration:none;border-left:1px solid var(--line)}
-.proof>:first-child{border-left:none;padding-left:0}
-.proof .num{font-family:"Marcellus",serif;font-size:clamp(var(--t-4),4.2vw,var(--t-6));line-height:1}
-.proof .lbl{color:var(--muted);font-size:var(--t-small);margin-top:var(--u);line-height:calc(10/7)}
+/* ---------- descent I: proof as four standing pillars ---------- */
+/* The threshold opens onto pillars, not a strip: vertical hairline
+   columns, a gold capital line and point crowning each, the number
+   held like a stone at the centre of its column. The ground begins
+   its inward darkening here and deepens section by section to the
+   veil, then light returns at the closing gate. */
+.proof{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;
+  transform:translateX(-50%);z-index:-1;
+  background:linear-gradient(180deg,#121c2e 0%,#101827 55%,#0f1727 100%)}
+.proof::after{ /* the central axis thread begins under the threshold */
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(211,168,60,.45),rgba(42,54,77,.35))}
+.proof>a{position:relative;padding:var(--s10) var(--s3) var(--s7);text-decoration:none;
+  border-left:1px solid var(--line);text-align:center}
+.proof>:first-child{border-left:none}
+.proof>a::before{ /* gold capital */
+  content:"";position:absolute;top:var(--s5);left:50%;width:var(--s5);height:1px;
+  transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:calc(3/7 + var(--lamp)*4/7)}
+.proof>a::after{ /* capital point */
+  content:"";position:absolute;top:calc(var(--s5) - var(--u)/2);left:50%;
+  width:var(--u);height:var(--u);margin-left:calc(var(--u)/-2);border-radius:50%;
+  background:var(--gold);opacity:var(--lamp);
+  box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.45)}
+.proof .num{font-family:"Marcellus",serif;font-size:clamp(var(--t-5),4.9vw,var(--t-7));line-height:1;
+  letter-spacing:.02em}
+.proof .lbl{color:var(--muted);font-size:var(--t-small);margin:calc(var(--u)*2) auto 0;
+  line-height:calc(10/7);max-width:28ch}
 .proof a:hover .num{color:var(--gold)}
 @media(max-width:760px){
   .proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .proof>*{border-top:1px solid var(--line)}
-  .proof>:nth-child(-n+2){border-top:none}
-  .proof>:nth-child(odd){border-left:none;padding-left:0}
+  .proof>a{padding:var(--s7) calc(var(--u)*2) var(--s5)}
+  .proof>a::before{top:var(--s3)}
+  .proof>a::after{top:calc(var(--s3) - var(--u)/2)}
+  .proof>:nth-child(n+3){border-top:1px solid var(--line)}
+  .proof>:nth-child(odd){border-left:none}
 }
 
 /* ---------- sections: open, hold, close ---------- */
@@ -201,11 +227,27 @@ h1{font-size:clamp(var(--t-6),7.4vw,var(--t-11));letter-spacing:.01em;max-width:
    three beats each, one phase long. Script arms the waiting state
    only when motion is welcome; without script, all stands open. */
 main{position:relative}
-main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;
-  background:linear-gradient(180deg,transparent,rgba(42,54,77,.32) 12%,rgba(42,54,77,.32) 88%,transparent);
+/* One central axis thread runs the whole descent, hero threshold to
+   closing gate — faint gold over the darkening ground, never over
+   the words enough to trouble reading. */
+main::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;z-index:1;
+  background:linear-gradient(180deg,rgba(211,168,60,.38),rgba(42,54,77,.4) 14%,
+    rgba(42,54,77,.4) 82%,rgba(211,168,60,.38));
   pointer-events:none}
 main>*{position:relative}
-section{padding:var(--s10) 0 var(--u)}
+@media(max-width:720px){main::before{left:calc(var(--u)*6)}} /* axis joins the left-of-centre road */
+
+section{padding:var(--s10) 0 var(--s7);z-index:0}
+section>*{position:relative;z-index:2}
+section::before{ /* full-bleed descent ground, darkening by section */
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;
+  transform:translateX(-50%);z-index:-1;pointer-events:none}
+#system::before{background:linear-gradient(180deg,#0f1727 0%,#0d1423 100%)}
+#work::before{background:linear-gradient(180deg,#0d1423 0%,#0a101d 100%)}
+#principles::before{background:radial-gradient(70% 90% at 50% 0%,#0a0f1a 0%,#060a12 70%,#05080f 100%)}
+#contact::before{background:radial-gradient(90% 120% at var(--light-x) 100%,
+  rgba(211,168,60,.13) 0%,transparent 55%),
+  linear-gradient(180deg,#05080f 0%,#0d1626 55%,#141f33 100%)}
 .law-wait>*{opacity:calc(6/7);transform:translateY(var(--u))}
 .law-open>*{opacity:1;transform:none;
   transition:opacity calc(var(--phase)*var(--tempo)) ease-out,
@@ -218,19 +260,47 @@ section{padding:var(--s10) 0 var(--u)}
 h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 .sec-sub{color:var(--muted);max-width:63ch;margin:var(--u) 0 calc(var(--u)*4)}
 
-/* system diagram: five surfaces, the five made visible */
-.system{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--s3);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
-.organ{padding:var(--s3) var(--s3) calc(var(--u)*4);border-left:1px solid var(--line);text-decoration:none;display:block;
-  transition:background calc(var(--beat)*3) ease}
-.organ:first-child{border-left:none}
-.organ:hover{background:var(--gold-soft)}
-.organ .fn{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
-.organ h3{font-size:var(--t-3);margin:var(--u) 0}
-.organ p{margin:0;color:var(--muted);font-size:calc(var(--u)*2);line-height:calc(11/7)}
-.organ .stat{margin-top:calc(var(--u)*2);font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);color:var(--ink)}
-@media(max-width:900px){.system{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.organ{border-top:1px solid var(--line)}.organ:nth-child(-n+2){border-top:none}.organ:nth-child(odd){border-left:none}.organ:last-child{grid-column:1/-1}}
-@media(max-width:520px){.system{grid-template-columns:1fr}.organ{border-left:none;border-top:1px solid var(--line)}.organ:first-child{border-top:none}}
-.core-note{margin-top:calc(var(--u)*2);color:var(--muted);font-size:calc(var(--u)*2.25)}
+/* descent II: five surfaces as five gates on the central axis.
+   Each gate is a frame five-sevenths of the width, set alternately
+   to either side of the axis with the third gate near the centre —
+   asymmetry by the law of five, never a mirror grid. A gold point
+   crowns each lintel; the role is named at the gate head. */
+.system{counter-reset:gate;position:relative;z-index:2}
+.organ{counter-increment:gate;position:relative;display:block;width:calc(500%/7);
+  margin:0 0 var(--s5);padding:var(--s7) var(--s5) var(--s5);
+  border:1px solid var(--line);text-decoration:none;
+  background:linear-gradient(180deg,rgba(22,33,54,.92),rgba(16,24,39,.92));
+  box-shadow:var(--shadow);transition:border-color calc(var(--beat)*3) ease,
+  background calc(var(--beat)*3) ease}
+.organ::before{ /* inner frame line, one unit inside the gate */
+  content:"";position:absolute;inset:var(--u);border:1px solid rgba(42,54,77,.65);
+  pointer-events:none}
+.organ::after{ /* lintel point */
+  content:"";position:absolute;top:calc(var(--u)/-2);left:50%;width:var(--u);height:var(--u);
+  margin-left:calc(var(--u)/-2);border-radius:50%;background:var(--gold);
+  opacity:var(--lamp);box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.45)}
+.organ:nth-child(1){margin-right:auto}
+.organ:nth-child(2){margin-left:auto}
+.organ:nth-child(3){margin-left:calc(100%/7)}
+.organ:nth-child(4){margin-left:auto;margin-right:calc(100%/7)}
+.organ:nth-child(5){margin-right:auto;margin-bottom:0}
+.organ:hover{border-color:rgba(211,168,60,.55);background:linear-gradient(180deg,#1a2740,#121c2e)}
+.organ .fn{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);
+  letter-spacing:.13em;text-transform:uppercase;color:var(--gold);text-align:center}
+.organ .fn::before{content:"Gate " counter(gate) " of five · "}
+.organ h3{font-size:var(--t-4);margin:var(--u) 0 calc(var(--u)*2);text-align:center}
+.organ p{margin:0;color:var(--muted);font-size:calc(var(--u)*2.25);line-height:calc(11/7)}
+.organ .stat{margin-top:calc(var(--u)*3);padding-top:calc(var(--u)*2);
+  border-top:1px solid var(--line);text-align:center;
+  font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*1.75);color:var(--ink)}
+@media(max-width:640px){
+  .organ{width:calc(100% - var(--s3));padding:var(--s5) var(--s3) var(--s5)}
+  .organ:nth-child(odd){margin-left:0;margin-right:auto}
+  .organ:nth-child(even){margin-left:auto;margin-right:0}
+  .organ:nth-child(3){margin-left:calc(var(--u)*1.5)}
+}
+.core-note{position:relative;z-index:2;margin-top:var(--s5);color:var(--muted);
+  font-size:calc(var(--u)*2.25);max-width:63ch}
 .core-note b{color:var(--ink)}
 
 /* legend + filters */
@@ -248,48 +318,141 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 }
 .filters button[aria-pressed="true"]{background:var(--gold);color:#101827;border-color:var(--gold)}
 
-/* timeline */
-.timeline{margin-top:calc(var(--u)*2);border-top:1px solid var(--line)}
-.entry{display:grid;grid-template-columns:calc(var(--u)*21) minmax(0,1fr) auto;gap:var(--u) calc(var(--u)*4);padding:calc(var(--u)*4) var(--u);border-bottom:1px solid var(--line);align-items:start}
+/* descent III: the dated work as a path. One gold thread travels
+   down the central axis and draws itself with the scroll; entries
+   are stations alternating by the law's rhythm on either side,
+   faint decan stars drifting diagonally behind. On a phone the
+   thread stands left of centre and the stations line its road. */
+.timeline{position:relative;z-index:2;margin-top:var(--s5);padding:var(--s3) 0;
+  --thread:100%;
+  background-image:
+    radial-gradient(circle,rgba(211,168,60,.32) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(236,233,225,.20) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(185,200,232,.16) 1px,transparent 1.6px);
+  background-size:calc(var(--u)*15) calc(var(--u)*15),
+    calc(var(--u)*10) calc(var(--u)*10),calc(var(--u)*21) calc(var(--u)*21);
+  background-position:0 0,calc(var(--u)*5) calc(var(--u)*7),calc(var(--u)*3) calc(var(--u)*11)}
+.timeline::before{ /* the road itself */
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;
+  background:rgba(42,54,77,.8)}
+.timeline::after{ /* the gold thread, drawn by scroll */
+  content:"";position:absolute;top:0;left:50%;width:1px;height:var(--thread);
+  background:linear-gradient(180deg,rgba(211,168,60,.25),var(--gold));
+  opacity:calc(3/7 + var(--lamp)*4/7);
+  box-shadow:0 0 calc(var(--u)*1.5) rgba(211,168,60,.45)}
+.entry{position:relative;width:calc(50% - var(--s5));margin:0 0 var(--s7);
+  padding:var(--s5);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(22,33,54,.88),rgba(13,20,35,.88));
+  box-shadow:var(--shadow)}
+.entry:last-child{margin-bottom:0}
 .entry[hidden]{display:none}
-.entry .when{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*2);color:var(--gold);padding-top:calc(var(--u)/2)}
-.entry h3{font-size:var(--t-3)}
-.entry p{margin:var(--u) 0 0;color:var(--muted);max-width:63ch;font-size:calc(var(--u)*2.25)}
+.entry::before{ /* station point on the thread */
+  content:"";position:absolute;top:var(--s5);width:var(--u);height:var(--u);
+  border-radius:50%;background:var(--gold);opacity:var(--lamp);
+  box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.5)}
+.entry:nth-child(odd):not([data-side]),.entry[data-side="l"]{margin-right:auto}
+.entry:nth-child(even):not([data-side]),.entry[data-side="r"]{margin-left:auto}
+.entry:nth-child(odd):not([data-side])::before,.entry[data-side="l"]::before{
+  right:calc(var(--s5)*-1 - var(--u)/2)}
+.entry:nth-child(even):not([data-side])::before,.entry[data-side="r"]::before{
+  left:calc(var(--s5)*-1 - var(--u)/2)}
+.entry .when{font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*2);
+  color:var(--gold);letter-spacing:.06em}
+.entry h3{font-size:var(--t-3);margin-top:var(--u)}
+.entry p{margin:calc(var(--u)*2) 0 0;color:var(--muted);font-size:calc(var(--u)*2.25)}
 .entry p b{color:var(--ink);font-weight:600}
-.entry .go{align-self:center;display:flex;flex-direction:column;gap:var(--u);align-items:stretch}
+.entry .go{margin-top:calc(var(--u)*3);display:flex;flex-wrap:wrap;gap:var(--u)}
 .go a{
   display:inline-flex;align-items:center;min-height:calc(var(--u)*6);padding:var(--u) calc(var(--u)*2);border:1px solid var(--line);
   border-radius:999px;text-decoration:none;font-size:var(--t-small);font-weight:600;background:var(--surface);white-space:nowrap;
   transition:border-color calc(var(--beat)*2) ease, color calc(var(--beat)*2) ease;
 }
 .go a:hover{border-color:var(--gold);color:var(--gold)}
-.entry .tags{display:flex;flex-wrap:wrap;gap:var(--u);margin-top:calc(var(--u)*2)}
+.entry .tags{display:flex;flex-wrap:wrap;gap:var(--u);margin-top:calc(var(--u)*3)}
 @media(max-width:720px){
-  .entry{grid-template-columns:1fr}
-  .entry .when{padding-top:0}
-  .entry .go{margin-top:var(--u);flex-direction:row;flex-wrap:wrap;align-items:center}
+  .timeline::before,.timeline::after{left:var(--s3)}
+  .entry{width:auto;margin-left:var(--s7)!important;margin-right:0!important;
+    padding:var(--s5) var(--s3)}
+  .entry::before{left:calc(var(--u)*-4.5)!important;right:auto!important}
+}
+@media (prefers-reduced-motion: reduce){
+  .timeline::after{height:100%}
 }
 
-/* writing / principles */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--s3);padding:calc(var(--u)*4);box-shadow:var(--shadow)}
-.card h3{font-size:var(--t-3);margin-bottom:calc(var(--u)*2)}
+/* descent IV: boundaries as the veil. The darkest ground of the
+   page, reserved space above and below, no cards — two readings
+   held apart by a single hairline veil line on the axis, type
+   restrained. What is unwritten is held with respect. */
+#principles{padding:calc(var(--u)*14) 0 calc(var(--u)*14)}
+#principles .sec-sub{margin-bottom:var(--s7)}
+.cols{position:relative;z-index:2;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s10)}
+.cols::before{ /* the veil line */
+  content:"";position:absolute;top:calc(var(--u)*-5);bottom:calc(var(--u)*-5);
+  left:50%;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(211,168,60,.5) 18%,
+    rgba(211,168,60,.5) 82%,transparent);
+  opacity:calc(3/7 + var(--lamp)*4/7)}
+.cols::after{ /* one point held on the veil */
+  content:"";position:absolute;top:50%;left:50%;width:var(--u);height:var(--u);
+  margin:calc(var(--u)/-2) 0 0 calc(var(--u)/-2);border-radius:50%;
+  background:var(--gold);opacity:var(--lamp);
+  box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.45)}
+@media(max-width:760px){
+  .cols{grid-template-columns:1fr;gap:var(--s7)}
+  .cols::before{left:var(--s3)}
+  .cols::after{left:var(--s3)}
+  .card{padding-left:var(--s7)}
+}
+.card{position:relative}
+.card h3{font-size:var(--t-3);margin-bottom:calc(var(--u)*3);color:var(--ink)}
 .card p{color:var(--muted);margin:0 0 calc(var(--u)*2);font-size:calc(var(--u)*2.25)}
 .card p:last-child{margin-bottom:0}
 .card ul{margin:0;padding-left:var(--s3);color:var(--muted);font-size:calc(var(--u)*2.25)}
-.card li{margin:var(--u) 0}
+.card li{margin:calc(var(--u)*2) 0}
 .card li b{color:var(--ink)}
 
-/* contact */
-.contact{margin:var(--s10) 0 0;border-top:1px solid var(--line);padding:var(--s10) 0 var(--s10);text-align:left}
+/* descent V: contact as the closing gate. The gated frame echoes
+   the hero threshold — side lines, a crown point, a gold threshold
+   line at the base — and closes in three phases as it enters:
+   line, point, contact revealed. First–middle–last complete,
+   light returning on the darkest ground. */
+.contact{position:relative;margin:0;padding:calc(var(--u)*14) var(--s7) calc(var(--u)*14)}
+.contact .sec-head,.contact .sec-sub,.contact .contact-grid,.contact .copy-note{
+  position:relative;z-index:2}
 .contact h2{max-width:21ch}
 .contact .sec-sub{margin-bottom:calc(var(--u)*4)}
 .contact-grid{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);align-items:center}
 .copy-note{font-size:var(--t-small);color:var(--muted);min-height:var(--s3);margin-top:calc(var(--u)*2)}
-footer{border-top:1px solid var(--line);padding:calc(var(--u)*4) 0 calc(var(--u)*6);color:var(--muted);font-size:var(--t-small)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*4);justify-content:space-between}
-footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.25);color:var(--ink)}
+.closing-gate{position:absolute;inset:calc(var(--u)*2);pointer-events:none;z-index:1}
+.closing-gate i{position:absolute;display:block;background:var(--line)}
+.closing-gate .cg-tl{top:0;left:0;height:1px;width:calc(50% - var(--s5))}
+.closing-gate .cg-tr{top:0;right:0;height:1px;width:calc(50% - var(--s5))}
+.closing-gate .cg-l{top:0;left:0;width:1px;height:100%}
+.closing-gate .cg-r{top:0;right:0;width:1px;height:100%}
+.closing-gate .cg-point{top:calc(var(--u)/-2);left:50%;width:var(--u);height:var(--u);
+  margin-left:calc(var(--u)/-2);border-radius:50%;background:var(--gold);
+  opacity:var(--lamp);
+  box-shadow:0 0 calc(var(--u)*2) calc(var(--u)/2) rgba(211,168,60,.55)}
+.closing-gate .cg-threshold{left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);
+  opacity:calc(3/7 + var(--lamp)*4/7);transform-origin:50% 50%}
+/* Three-phase closing, armed only when script and motion allow;
+   without either, the gate stands open and complete. */
+.contact.law-wait .cg-threshold{transform:scaleX(0)}
+.contact.law-wait .cg-point{opacity:0}
+.contact.law-open .cg-threshold{transform:scaleX(1);
+  transition:transform calc(var(--phase)*var(--tempo)) cubic-bezier(.22,.8,.3,1)}
+.contact.law-open .cg-point{opacity:var(--lamp);
+  transition:opacity calc(var(--phase)*var(--tempo)) ease-out
+    calc(var(--phase)*var(--tempo))}
+@media(max-width:640px){.contact{padding:calc(var(--u)*10) var(--s5) calc(var(--u)*10)}}
+footer{position:relative;border-top:1px solid rgba(211,168,60,.35);
+  background:linear-gradient(180deg,#101827,#0b111e);
+  padding:calc(var(--u)*5) 0 calc(var(--u)*7);color:var(--muted);font-size:var(--t-small)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--u) calc(var(--u)*4);
+  justify-content:space-between;align-items:baseline}
+footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -527,6 +690,9 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.25);color:
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="closing-gate" aria-hidden="true">
+      <i class="cg-tl"></i><i class="cg-tr"></i><i class="cg-l"></i><i class="cg-r"></i><i class="cg-point"></i><i class="cg-threshold"></i>
+    </div>
     <div class="sec-head"><span class="no">04</span><h2 id="contact-h">Contact &amp; investment enquiry</h2></div>
     <p class="sec-sub">For collaboration, investment, or questions about the public work — write directly. State who you are and what you are asking; enquiries about the private core will be declined.</p>
     <div class="contact-grid">
@@ -813,6 +979,40 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.25);color:
     }
   } catch (e) { /* static fallback stands: rings, gate, threshold, words */ }
 
+  /* The path keeps its rhythm under filtering: visible stations
+     alternate sides by their visible order, first to the left. */
+  var timeline = document.getElementById('timeline');
+  function layStations(){
+    var n = 0;
+    document.querySelectorAll('#timeline .entry').forEach(function(e){
+      if (!e.hidden) { e.setAttribute('data-side', n % 2 === 0 ? 'l' : 'r'); n++; }
+    });
+  }
+  layStations();
+
+  /* The gold thread draws with the scroll, in the law's clock:
+     one rAF-throttled measure, no other motion. Reduced motion
+     leaves the thread whole (stylesheet). */
+  var reducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (timeline && !reducedMotion) {
+    var threadTicking = false;
+    function drawThread(){
+      threadTicking = false;
+      var r = timeline.getBoundingClientRect();
+      var mark = window.innerHeight * LAW.five / LAW.seven;
+      var done = (mark - r.top) / Math.max(r.height, 1);
+      if (done < 0) done = 0;
+      if (done > 1) done = 1;
+      timeline.style.setProperty('--thread', (done * 100).toFixed(2) + '%');
+    }
+    window.addEventListener('scroll', function(){
+      if (!threadTicking) { threadTicking = true; requestAnimationFrame(drawThread); }
+    }, {passive: true});
+    window.addEventListener('resize', drawThread);
+    drawThread();
+  }
+
   var buttons = document.querySelectorAll('.filters button');
   var entries = document.querySelectorAll('#timeline .entry');
   buttons.forEach(function(btn){
@@ -824,6 +1024,7 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.25);color:
         var kinds = (e.getAttribute('data-kind') || '').split(' ');
         e.hidden = !(f === 'all' || kinds.indexOf(f) !== -1);
       });
+      layStations();
     });
   });
 
