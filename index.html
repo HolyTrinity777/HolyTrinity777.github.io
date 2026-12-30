@@ -463,17 +463,6 @@ h2{font-size:clamp(var(--t-4),4.9vw,var(--t-6))}
 .cloud-breath{position:absolute;top:calc(var(--u)*-7);left:0;width:100%;height:calc(var(--u)*35);pointer-events:none;filter:blur(calc(var(--u)*3));opacity:.55;
   background:radial-gradient(50% 60% at 38% 30%,rgba(185,200,232,.14),rgba(185,200,232,0) 70%),
     radial-gradient(44% 54% at 64% 36%,rgba(236,233,225,.08),rgba(236,233,225,0) 72%)}
-/* Provenance inscription: the rule stated once, quietly, where
-   the veil already asks how to read. Two columns, no cards. */
-.provenance{position:relative;z-index:2;margin-top:var(--s10);padding-top:var(--s5);
-  border-top:1px solid var(--line);display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--u) var(--s10)}
-.provenance p{margin:0 0 calc(var(--u)*3);color:var(--muted);
-  font-size:calc(var(--u)*2.25);line-height:calc(11/7)}
-.provenance b{color:var(--ink);font-weight:600}
-.provenance .ratio{font-family:"IBM Plex Mono",monospace;color:var(--gold);
-  font-size:calc(var(--u)*2);letter-spacing:.08em}
-@media(max-width:749px){.provenance{grid-template-columns:1fr;gap:0}}
 
 /* descent V: contact as the closing gate. The gated frame echoes
    the hero threshold — side lines, a crown point, a gold threshold
@@ -753,16 +742,6 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
       </div>
     </div>
     <div class="cloud-breath" aria-hidden="true"></div>
-    <div class="provenance" aria-label="The order of this page">
-      <div>
-        <p><b>The order of this page.</b> Numbers govern form; facts are computed; nothing is predicted and nothing is copied. <b>777</b> is the builder&rsquo;s signature in the seed — no code claimed. The light enters by <b>five gates</b>, by this page&rsquo;s law of five; Enoch counted six, and the difference is stated, not hidden. The bands follow the sun&rsquo;s declination, so the light dwells longer at the turnings, as the sun does.</p>
-        <p>The day is counted <b>Sunday first, Saturday seventh</b>, and turns at computed Imphal sunset, evening to evening (Genesis 1:5; Leviticus 23:32) — the seventh day rests. The threshold&rsquo;s three ticks stand <i>emet</i>, first&ndash;middle&ndash;last; the Father is addressed as <i>Abba</i> (Mark 14:36). The cloud at the threshold is a veil, not an omen: pillar and glory (Exodus 13:21; 40:34), and at the seventh looking, &ldquo;a cloud like a man&rsquo;s hand&rdquo; (1 Kings 18:44).</p>
-      </div>
-      <div>
-        <p><span class="ratio">2:1 &middot; 3:2 &middot; 4:3</span> — ratios Pythagoras heard, Kepler sought, and seeking found <i>T&sup2; &prop; a&sup3;</i>. History, not claim. Calendar structure likewise: decans <b>36&times;10</b>, nakshatra <b>27</b>, precession near a degree in 72 years — calendars are conventions on a moving sky, shown as structure, never as guidance.</p>
-        <p>&ldquo;I have engraved you on the palms of my hands&rdquo; (Isaiah 49:16) — the builder&rsquo;s hand stays unlined; no lines are read here. What stands instead is discernment under testing: <b>prove all things; hold fast what is good</b> (1 Thessalonians 5:21). Four pillars stand as earth under heaven&rsquo;s order; ten dated stations are 3+7, the complete count — content numbers are never bent to the law.</p>
-      </div>
-    </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
@@ -904,10 +883,10 @@ footer .glory{font-family:"Marcellus",serif;font-size:calc(var(--u)*2.5);color:v
     /* Five gates: the sun's declination travels between its two
        turnings, about 23.44 degrees north and south. That road is
        divided into five gates — five by this page's law of five;
-       Enoch counted six, stated in the provenance inscription.
+       Enoch counted six; the order is held in structure, unmentioned on the surface.
        Declination bands dwell at the turnings (about 103/52/48/
        53/109 days a year), as the sun itself dwells there; that
-       occupancy is stated, not smoothed away. The season's gate
+       occupancy is held, not smoothed away. The season's gate
        is where the light enters, at gate/(5+1) of the width —
        5/6 at the far gate, never mirror-perfect. */
     var TILT = 23.44;
