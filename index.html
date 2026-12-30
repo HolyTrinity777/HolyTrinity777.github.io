@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Yoihenba Sougaijam — independent researcher and architect of sovereign AI systems. Public work, evidence, and contact. Built from a phone in Imphal.">
+<link rel="icon" href="data:,">
+<title>Yoihenba Sougaijam — Sovereign AI Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f3; --surface:#ffffff; --ink:#16181d; --muted:#5b5f6a;
+  --line:#ddd8cd; --gold:#9a7418; --gold-soft:#f3ead2; --navy:#1c2a44;
+  --chip:#efede7; --shadow:0 18px 44px rgba(22,24,29,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d0f13; --surface:#15181f; --ink:#ece9e1; --muted:#a7abb6;
+    --line:#2a2e38; --gold:#d3a83c; --gold-soft:#2a2413; --navy:#b9c8e8;
+    --chip:#1d212b; --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.62;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{ /* temple arch, drawn in lines */
+  content:"";position:absolute;inset:auto -12% -46% auto;width:640px;height:640px;
+  border:1px solid var(--line);border-radius:50%;
+  box-shadow:0 0 0 46px transparent, inset 0 0 0 1px var(--line);
+  opacity:.75;pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -12% -46% auto;width:640px;height:640px;
+  border-radius:50%;border:1px solid var(--gold);opacity:.28;
+  transform:scale(.78);pointer-events:none;
+}
+.hero-inner{position:relative;padding-top:64px;padding-bottom:52px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1{font-size:clamp(42px,7.4vw,76px);letter-spacing:.01em;max-width:14ch}
+.role{font-size:clamp(19px,2.6vw,24px);color:var(--navy);margin:16px 0 0;font-weight:600}
+.lede{max-width:62ch;color:var(--muted);font-size:18px;margin:16px 0 0}
+.lede strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;
+  font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--ink);
+  transition:transform .15s ease, background .15s ease;
+  max-width:100%;overflow-wrap:anywhere;text-align:center;
+}
+.proof>*{min-width:0}
+.proof .lbl{overflow-wrap:anywhere}
+.organ,.entry>div,.card{min-width:0}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.built{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted)}
+.built b{color:var(--gold);font-weight:500}
+
+/* ---------- proof strip ---------- */
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.proof a,.proof div{padding:26px 22px;text-decoration:none;border-left:1px solid var(--line)}
+.proof>:first-child{border-left:none;padding-left:0}
+.proof .num{font-family:"Marcellus",serif;font-size:clamp(28px,4vw,42px);line-height:1}
+.proof .lbl{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.45}
+.proof a:hover .num{color:var(--gold)}
+@media(max-width:760px){
+  .proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .proof>*{border-top:1px solid var(--line)}
+  .proof>:nth-child(-n+2){border-top:none}
+  .proof>:nth-child(odd){border-left:none;padding-left:0}
+}
+
+/* ---------- sections ---------- */
+section{padding:64px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:14px}
+h2{font-size:clamp(30px,4.6vw,44px)}
+.sec-sub{color:var(--muted);max-width:66ch;margin:6px 0 30px}
+
+/* system diagram */
+.system{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.organ{padding:24px 20px 26px;border-left:1px solid var(--line);text-decoration:none;display:block}
+.organ:first-child{border-left:none}
+.organ:hover{background:var(--gold-soft)}
+.organ .fn{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.organ h3{font-size:21px;margin:8px 0 8px}
+.organ p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.organ .stat{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink)}
+@media(max-width:900px){.system{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.organ{border-top:1px solid var(--line)}.organ:nth-child(-n+2){border-top:none}.organ:nth-child(odd){border-left:none}.organ:last-child{grid-column:1/-1}}
+@media(max-width:520px){.system{grid-template-columns:1fr}.organ{border-left:none;border-top:1px solid var(--line)}.organ:first-child{border-top:none}}
+.core-note{margin-top:16px;color:var(--muted);font-size:15px}
+.core-note b{color:var(--ink)}
+
+/* legend + filters */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.tag{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--muted);white-space:nowrap;
+}
+.tag.doc{color:var(--gold);border-color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.filters button{
+  min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;
+}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* timeline */
+.timeline{margin-top:14px;border-top:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 26px;padding:26px 4px;border-bottom:1px solid var(--line);align-items:start}
+.entry[hidden]{display:none}
+.entry .when{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--gold);padding-top:5px}
+.entry h3{font-size:23px}
+.entry p{margin:7px 0 0;color:var(--muted);max-width:68ch;font-size:15.5px}
+.entry p b{color:var(--ink);font-weight:600}
+.entry .go{align-self:center}
+.go a{
+  display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--line);
+  border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;background:var(--surface);white-space:nowrap;
+}
+.go a:hover{border-color:var(--gold);color:var(--gold)}
+.entry .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+@media(max-width:720px){
+  .entry{grid-template-columns:1fr}
+  .entry .when{padding-top:0}
+  .entry .go{margin-top:6px}
+}
+
+/* writing / principles */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.card li{margin:7px 0}
+.card li b{color:var(--ink)}
+
+/* contact */
+.contact{margin:72px 0 0;border-top:1px solid var(--line);padding:64px 0 72px;text-align:left}
+.contact h2{max-width:18ch}
+.contact .sec-sub{margin-bottom:26px}
+.contact-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.copy-note{font-size:14px;color:var(--muted);min-height:20px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer .glory{font-family:"Marcellus",serif;font-size:16px;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">NYTHERION · Imphal, Manipur, India</p>
+    <h1>Yoihenba Sougaijam</h1>
+    <p class="role">Founder &amp; Solo Architect — sovereign AI systems.<br>Servant of The Living God.</p>
+    <p class="lede">Independent researcher and architect. I build <strong>one sovereign system</strong> — memory, gate, swarm, and survival as organs of a single body — and publish the evidence for anyone to check: logs, hashes, verification, live measurement. What is private stays private; what is public is labelled exactly as it stands.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#contact">Contact / investment enquiry</a>
+      <a class="btn ghost" href="#work">See the public work</a>
+    </div>
+    <p class="built">Built from a <b>phone</b> — no PC, no institute, no team. The repositories are the workshop; this page is the signboard.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="proof" aria-label="Headline proof numbers">
+    <a href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">
+      <div class="num">903/903</div>
+      <div class="lbl">Chaos tests passed — Sovereign Runtime, live execution deployment</div>
+    </a>
+    <a href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">
+      <div class="num">210/210</div>
+      <div class="lbl">Live API tests passed, same deployment, CI-verified</div>
+    </a>
+    <a href="https://github.com/HolyTrinity777/PrimeMover-Evidence-v0.5.0">
+      <div class="num">10/10</div>
+      <div class="lbl">PrimeMover governance gate — <span class="mono">verify.py</span> ALL PASS</div>
+    </a>
+    <a href="https://zenodo.org/records/19642164">
+      <div class="num">DOI</div>
+      <div class="lbl">Zenodo paper, solo &amp; independent — 10.5281/zenodo.19642164</div>
+    </a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="system" aria-labelledby="system-h">
+    <div class="sec-head"><span class="no">01</span><h2 id="system-h">One system, five public surfaces</h2></div>
+    <p class="sec-sub">Not separate startups. PrimeMover, GAIA, and Sovereign Runtime are three views of one private core — gate, swarm, survival. b-yoihen is its memory. Mythos is a domain arm. Each surface below links to its public evidence.</p>
+
+    <div class="system">
+      <a class="organ" href="https://github.com/HolyTrinity777/b-yoihen">
+        <div class="fn">Memory</div>
+        <h3>b-yoihen</h3>
+        <p>Brain-memory diary and host. The diary is the host; a <span class="mono">.gguf</span> model is only the mouth inside it. Your memory stays on your machine, offline, under your control.</p>
+        <div class="stat">Executed live on iPhone, offline</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/PrimeMover-Evidence-v0.5.0">
+        <div class="fn">Gate</div>
+        <h3>PrimeMover</h3>
+        <p>Governance runtime: Policy → Context → Validation → Plan → Audit → Execute. Allow, require approval, or deny — nothing acts ungoverned.</p>
+        <div class="stat">verify.py — 10/10 PASS</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/GAIA-public-evidence-package">
+        <div class="fn">Swarm</div>
+        <h3>GAIA</h3>
+        <p>Bounded multi-agent coordination: shared <span class="mono">global_state</span>, <span class="mono">state_hash</span> anchor, traceable messages, controlled mutation. Silence is a valid output.</p>
+        <div class="stat">15 SHA-256 checksums, CI-verified</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">
+        <div class="fn">Survival</div>
+        <h3>Sovereign Runtime</h3>
+        <p>Resilience under adversarial and degraded conditions, fail-closed by design, with audit integrity and safe degradation.</p>
+        <div class="stat">903/903 chaos · 210/210 live API</div>
+      </a>
+      <a class="organ" href="https://github.com/HolyTrinity777/Mythos_7777">
+        <div class="fn">Domain arm</div>
+        <h3>Mythos_7777</h3>
+        <p>Mythos-Zero structural simulation, two engines by design: a Paris/S-N/Miner asset layer and an Aeon instrument layer. Originally live measured, currently suspended; runnable MIT code.</p>
+        <div class="stat">Suspended — code + tests + CI</div>
+      </a>
+    </div>
+    <p class="core-note"><b>The private core is not disclosed</b> in these repositories, and is not described here. Public evidence shows observable behaviour, logs, hashes, and verification — that boundary is deliberate and permanent.</p>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head"><span class="no">02</span><h2 id="work-h">The public work, dated</h2></div>
+    <p class="sec-sub">Everything already shown in public — on GitHub, X, LinkedIn, and Zenodo — in the order it was built. Every item is labelled for what it is, so nothing here asks to be taken on trust.</p>
+
+    <div class="legend" aria-label="How to read the labels">
+      <span class="tag doc">Documented evidence</span>
+      <span class="tag">Posted proof</span>
+      <span class="tag">Model</span>
+      <span class="tag">Vision</span>
+      <span class="tag">Suspended</span>
+      <span class="tag">Closed</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the work">
+      <button type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button type="button" data-filter="doc" aria-pressed="false">Documented evidence</button>
+      <button type="button" data-filter="posted" aria-pressed="false">Posted proof &amp; models</button>
+      <button type="button" data-filter="research" aria-pressed="false">Research &amp; writing</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+
+      <article class="entry" data-kind="doc research">
+        <div class="when">18 Apr 2026</div>
+        <div>
+          <h3>Protophenomenal Sovereign Field — Zenodo paper</h3>
+          <p>Solo, independent, no institute. <i>Deployable Emergence Cycles in Goal-Free Multi-Agent Systems</i>: seven independent actors, shared atomic state, no reward functions or central control, producing a repeatable stasis → variance → emergence → reset cycle. Live measured on a Kubernetes deployment. A separate domain from the system above — its measurement is its own.</p>
+          <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Separate domain</span></div>
+        </div>
+        <div class="go"><a href="https://doi.org/10.5281/zenodo.19642164">Read the paper ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">9 May 2026</div>
+        <div>
+          <h3>GGIE — Global Governance Intelligence Engine</h3>
+          <p>v3.0 shipped live from Imphal, phone only: <b>27 endpoints, 10 domains</b> covering digital ID, CBDC, and blockchain governance. Digital ID demonstrated across <b>5 sovereign nations in one live batch call</b> (IND, GBR, USA, CHE, BRA — 200 OK, posted 11 May 2026), scaling to <b>100+ jurisdictions ready</b>. Shown publicly as it was built; the demonstration stands as posted.</p>
+          <div class="tags"><span class="tag">Posted proof</span><span class="tag">Demonstrated</span></div>
+        </div>
+        <div class="go"><a href="https://x.com/yoihenba_s7">On X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">13 May 2026</div>
+        <div>
+          <h3>LIVING CI</h3>
+          <p>Offline, self-healing continuous integration running on an iPhone — zero dependency. The build pipeline itself, sovereign and pocket-sized.</p>
+          <div class="tags"><span class="tag">Posted proof</span></div>
+        </div>
+        <div class="go"><a href="https://x.com/yoihenba_s7">On X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">15 May 2026</div>
+        <div>
+          <h3>Mythos-Zero / Mythos_7777</h3>
+          <p>Structural simulation API, <b>two engines by design</b> and never merged: Paris/S-N/Miner asset layer plus Aeon instrument layer, with remaining-life distribution and safety-margin curve. Originally live measured; <b>currently suspended</b> — verification today is the runnable MIT code, its tests, and CI. No currently-live claim is made.</p>
+          <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Suspended</span></div>
+        </div>
+        <div class="go"><a href="https://github.com/HolyTrinity777/Mythos_7777">Repository ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">17–26 May 2026</div>
+        <div>
+          <h3>Sovereign Runtime v0.1 → v0.2</h3>
+          <p>The survival organ, measured in live execution deployment: v0.1 at 581/581, then v0.2 at <b>903/903 chaos tests</b> (including API datasets) and <b>210/210 live API tests</b>, all 8 CI jobs green. Seven roles, fail-closed, audit integrity, recovery consistency. The v0.1 package is retained unchanged as the earlier record.</p>
+          <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Live measured</span></div>
+        </div>
+        <div class="go"><a href="https://github.com/HolyTrinity777/sovereign-runtime-public-evidence-package-v0.2">Evidence ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">20 May 2026</div>
+        <div>
+          <h3>Recursive self-modifying system — proof of existence</h3>
+          <p>Posted publicly as proof only, with its 852-rewrite snapshot, exactly as framed at the time: <b>proof of existence, and closed</b>. It is not offered, not running, and not part of any enquiry.</p>
+          <div class="tags"><span class="tag">Posted proof</span><span class="tag">Closed</span></div>
+        </div>
+        <div class="go"><a href="https://x.com/yoihenba_s7">On X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">1 Jun 2026</div>
+        <div>
+          <h3>GAIA — governed swarm</h3>
+          <p>Bounded multi-agent coordination with shared global state, a state-hash anchor, traceable messages, and controlled mutation. Live API endpoint logs and screenshots in the repository; 15 public files under SHA-256 checksum, verified in CI.</p>
+          <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Live measured</span></div>
+        </div>
+        <div class="go"><a href="https://github.com/HolyTrinity777/GAIA-public-evidence-package">Evidence ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="posted">
+        <div class="when">7 Jun 2026</div>
+        <div>
+          <h3>Starlink direct-to-cell — mathematical model</h3>
+          <p>A mathematical model of direct-to-cell satellite service, published as a model: the equations and their consequences, labelled as modelling rather than measurement.</p>
+          <div class="tags"><span class="tag">Model</span><span class="tag">Posted proof</span></div>
+        </div>
+        <div class="go"><a href="https://x.com/yoihenba_s7">On X ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">6 Jul 2026</div>
+        <div>
+          <h3>PrimeMover v0.5.0 — the governance gate</h3>
+          <p>Policy → Context → Validation → Plan → Audit → Execute, with allow / require-approval / deny scenarios. <span class="mono">python3 verify.py</span> passes <b>10/10, ALL PASS</b>. Production-ready, domain-agnostic, proven.</p>
+          <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Live measured</span></div>
+        </div>
+        <div class="go"><a href="https://github.com/HolyTrinity777/PrimeMover-Evidence-v0.5.0">Evidence ↗</a></div>
+      </article>
+
+      <article class="entry" data-kind="doc">
+        <div class="when">2026</div>
+        <div>
+          <h3>b-yoihen — the memory organ</h3>
+          <p>Brain-memory diary as host, model as mouth: personal data sovereignty with memory on your own machine, offline. Executed live on iPhone in a-Shell, offline, without a GPU, in Imphal. The <b>Alive DVD</b> direction — persistent brain-memory under a governed observe → propose → authorize → act → evaluate path — is named as vision, and labelled vision.</p>
+          <div class="tags"><span class="tag doc">Documented evidence</span><span class="tag">Vision labelled</span></div>
+        </div>
+        <div class="go"><a href="https://github.com/HolyTrinity777/b-yoihen">Repository ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="principles" aria-labelledby="principles-h">
+    <div class="sec-head"><span class="no">03</span><h2 id="principles-h">How to read this page</h2></div>
+    <p class="sec-sub">Claims discipline is part of the work. The same rules that govern the system govern how it is presented.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Evidence, labelled</h3>
+        <ul>
+          <li><b>Documented evidence</b> — repositories with logs, hashes, and verification you can run yourself.</li>
+          <li><b>Posted proof</b> — shown publicly on X / LinkedIn as built; post claims stay post claims.</li>
+          <li><b>Model / Vision</b> — mathematics or direction, named as such, never dressed as measurement.</li>
+          <li><b>Suspended / Closed</b> — stated plainly. Nothing suspended is claimed live; nothing closed is offered.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Boundaries that hold</h3>
+        <p>The documented systems — b-yoihen, PrimeMover, GAIA, and Sovereign Runtime — are live measured. Mythos_7777 was previously live measured and is currently suspended. The remaining entries stand exactly as labelled: posted proof, model, vision, or closed. Separate domains are kept separate: the Zenodo paper's measurement is its own, and no numbers travel between works.</p>
+        <p>The private core is not disclosed — not here, not in the repositories, not in an enquiry. What an investor or collaborator can inspect is the public evidence; what stays private, stays private.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="sec-head"><span class="no">04</span><h2 id="contact-h">Contact &amp; investment enquiry</h2></div>
+    <p class="sec-sub">For collaboration, investment, or questions about the public work — write directly. State who you are and what you are asking; enquiries about the private core will be declined.</p>
+    <div class="contact-grid">
+      <a class="btn primary" href="mailto:kaiven2342025@proton.me?subject=Enquiry%20—%20public%20work">kaiven2342025@proton.me</a>
+      <button class="btn ghost" type="button" id="copy-email">Copy email</button>
+      <a class="btn ghost" href="https://github.com/HolyTrinity777">GitHub — HolyTrinity777</a>
+      <a class="btn ghost" href="https://x.com/yoihenba_s7">X — @yoihenba_s7</a>
+      <a class="btn ghost" href="https://zenodo.org/records/19642164">Zenodo paper</a>
+    </div>
+    <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Yoihenba Sougaijam · NYTHERION · Imphal, Manipur, India — built from a phone.</span>
+    <span class="glory">Soli Deo Gloria.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.filters button');
+  var entries = document.querySelectorAll('#timeline .entry');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      entries.forEach(function(e){
+        var kinds = (e.getAttribute('data-kind') || '').split(' ');
+        e.hidden = !(f === 'all' || kinds.indexOf(f) !== -1);
+      });
+    });
+  });
+
+  var copyBtn = document.getElementById('copy-email');
+  var note = document.getElementById('copy-note');
+  copyBtn.addEventListener('click', function(){
+    var email = 'kaiven2342025@proton.me';
+    function done(){ note.textContent = 'Copied: ' + email; }
+    function fail(){ note.textContent = 'Copy failed — the address is ' + email; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
