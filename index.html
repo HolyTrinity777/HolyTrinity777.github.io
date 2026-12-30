@@ -115,13 +115,10 @@ h1{font-size:clamp(42px,7.4vw,77px);letter-spacing:.01em;max-width:14ch}
 .open-to,.built{margin:0;color:var(--muted);font-size:15.75px}
 .open-to b,.built b{color:var(--gold);font-weight:600}
 .built{font-family:"IBM Plex Mono",monospace;font-size:15.75px}
-.sky-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;margin-top:var(--s5)}
+.lamps-row{display:flex;align-items:center;margin-top:var(--s5)}
 .lamps{display:inline-flex;gap:7px;align-items:center}
 .lamps i{width:7px;height:7px;border-radius:50%;background:#33415c;display:block}
 .lamps i.lit{background:var(--gold);opacity:var(--lamp);box-shadow:0 0 10.5px 3.5px rgba(211,168,60,.5)}
-.sky-fact{font-family:"IBM Plex Mono",monospace;font-size:15.75px;line-height:1.5;color:var(--muted);margin:0;max-width:78ch}
-.sky-fact b{color:var(--ink);font-weight:500}
-.sky-fact .signs{color:var(--navy)}
 
 /* ---------- proof pillars ---------- */
 .proof{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -320,7 +317,7 @@ footer .glory{font-family:"Marcellus",serif;font-size:17.5px;color:var(--gold)}
   .lede{font-size:16px;margin-top:10px;line-height:1.5}
   .hero-cta{margin-top:var(--s3);gap:10px}
   .meta-row{margin-top:14px;gap:4px var(--s5)}
-  .sky-line{margin-top:var(--s3)}
+  .lamps-row{margin-top:var(--s3)}
   .sticky-contact{display:flex;align-items:center;justify-content:center;position:fixed;
     left:var(--s3);right:var(--s3);z-index:20;
     bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -360,9 +357,8 @@ footer .glory{font-family:"Marcellus",serif;font-size:17.5px;color:var(--gold)}
       <p class="open-to"><b>Open to</b> investment and collaboration enquiries about the public work.</p>
       <p class="built">Built from a <b>phone</b> — no PC, no institute, no team.</p>
     </div>
-    <div class="sky-line">
+    <div class="lamps-row">
       <span class="lamps" id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <p class="sky-fact" id="sky-fact">Imphal — the lights <span class="signs">“for signs and for seasons”</span> (Genesis 1:14), under the Heavenly Father who made them.</p>
     </div>
   </div>
 </header>
@@ -584,8 +580,8 @@ footer .glory{font-family:"Marcellus",serif;font-size:17.5px;color:var(--gold)}
      solar declination, 7 lamps (Sunday first, Saturday seventh
      and resting, day turning at computed Imphal sunset), 777
      date-seeded stars in seven brightness classes, same sky for
-     every visitor this Imphal day. Facts are computed and stated
-     small; nothing is predicted and nothing is personalised. */
+     every visitor this Imphal day. Facts are computed and govern
+     silently; nothing is predicted and nothing is personalised. */
   var LAW = { three:3, five:5, seven:7, seed777:777 };
   try {
     var LAT = 24.8074, LON = 93.9384, TZ = 5.5;
@@ -657,13 +653,7 @@ footer .glory{font-family:"Marcellus",serif;font-size:17.5px;color:var(--gold)}
     var age = ((now.getTime() - Date.UTC(2000,0,6,18,14))/86400000) % SYN;
     if (age < 0) age += SYN;
     var illumFrac = (1 - Math.cos(2*Math.PI*age/SYN))/2;
-    var illum = Math.round(illumFrac*100);
     var waxing = age < SYN/2;
-    var S16 = SYN/16;
-    var phase = age < S16 ? 'new' : age < 3*S16 ? 'waxing crescent' :
-      age < 5*S16 ? 'first quarter' : age < 7*S16 ? 'waxing gibbous' :
-      age < 9*S16 ? 'full' : age < 11*S16 ? 'waning gibbous' :
-      age < 13*S16 ? 'last quarter' : age < 15*S16 ? 'waning crescent' : 'new';
 
     var dJ = now.getTime()/86400000 - 10957.5;
     var mL = (218.316 + 13.176396*dJ) % 360;
@@ -682,22 +672,6 @@ footer .glory{font-family:"Marcellus",serif;font-size:17.5px;color:var(--gold)}
       Math.cos(mHA)*Math.sin(latRad) - Math.tan(mDec)*Math.cos(latRad))*180/Math.PI + 180;
     var moonUp = moonAlt > 0;
 
-    function fmt(mins){
-      var h = Math.floor(mins/60), m = Math.round(mins%60);
-      if (m === 60){ m = 0; h = (h+1)%24; }
-      var ap = h >= 12 ? 'PM' : 'AM';
-      var h12 = h%12 === 0 ? 12 : h%12;
-      return h12 + ':' + ('0'+m).slice(-2) + ' ' + ap;
-    }
-    var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var dayName = dayNames[eff.getUTCDay()] + ' ' + eff.getUTCDate() + ' ' + monthNames[eff.getUTCMonth()];
-    document.getElementById('sky-fact').innerHTML =
-      '<b>Imphal sky, ' + dayName + '</b> — Sunrise ' + fmt(sunrise) + ' IST · Sunset ' +
-      fmt(sunset) + ' IST · Moon ' + illum + '% ' + phase +
-      (moonUp ? ', up over Imphal' : ', below the horizon') +
-      '. The lights <span class="signs">“for signs and for seasons”</span> ' +
-      '(Genesis 1:14), under the Heavenly Father who made them.';
 
     var canvas = document.getElementById('sky');
     function drawSky(){
